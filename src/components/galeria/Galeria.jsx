@@ -20,7 +20,7 @@ const Galeria = (props) => {
 
   return (
     <div className="pswp-gallery" id={props.galleryID}>
-      {props.images.slice().reverse().map((image, index) => (  // 🔹 Aplica el orden inverso aquí
+      {props.images.slice().map((image, index) => (
         <a
           href={image.largeURL}
           data-pswp-width={image.width}

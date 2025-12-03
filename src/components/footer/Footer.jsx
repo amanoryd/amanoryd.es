@@ -121,13 +121,24 @@ function Footer() {
       </div>
 
       <div className="copyright">
-        <p>Copyright © 2024 Amano, Reformas y Decoración</p>
+        <p>Copyright © 2025 Amano, Reformas y Decoración</p>
         <Link to="/cookies" onClick={handleLinkClick}>
           Política de cookies
         </Link>
         <Link to="/privacy" onClick={handleLinkClick}>
           Política de Privacidad
         </Link>
+        <p style={{ fontSize: "0.85em", opacity: 0.7, marginTop: "0.5rem" }}>
+          Diseñado y desarrollado por{" "}
+          <a
+            href="https://danidev.eu"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "inherit", textDecoration: "underline" }}
+          >
+            Daniel Eduardo Oliveros
+          </a>
+        </p>
       </div>
     </footer>
   );

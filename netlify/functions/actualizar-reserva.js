@@ -1,4 +1,4 @@
-const { MongoClient, ObjectId } = require('mongodb');
+import { MongoClient, ObjectId } from 'mongodb';
 
 let cachedClient = null;
 
@@ -7,16 +7,18 @@ async function connectToDatabase() {
     return cachedClient;
   }
 
-  const client = await MongoClient.connect(process.env.MONGODB_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  });
+  // Verificar que la variable de entorno existe
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI no está definida en las variables de entorno');
+  }
+
+  const client = await MongoClient.connect(process.env.MONGODB_URI);
 
   cachedClient = client;
   return client;
 }
 
-exports.handler = async (event) => {
+export const handler = async (event) => {
   const headers = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type',

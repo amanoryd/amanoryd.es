@@ -1,6 +1,6 @@
-const nodemailer = require('nodemailer');
+import nodemailer from 'nodemailer';
 
-exports.handler = async (event, context) => {
+export const handler = async (event, context) => {
   console.log('Función send-email iniciada');
   
   if (event.httpMethod !== 'POST') {

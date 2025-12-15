@@ -1,4 +1,4 @@
-const { MongoClient } = require('mongodb');
+import { MongoClient } from 'mongodb';
 
 let cachedClient = null;
 let cachedDb = null;
@@ -50,7 +50,7 @@ function generarHorarios(inicio = '09:00', fin = '20:00', intervalo = 30) {
   return horarios;
 }
 
-exports.handler = async (event) => {
+export const handler = async (event) => {
   const headers = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type',

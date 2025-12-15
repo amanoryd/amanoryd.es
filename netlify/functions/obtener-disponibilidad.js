@@ -1,23 +1,37 @@
 const { MongoClient } = require('mongodb');
 
 let cachedClient = null;
+let cachedDb = null;
 
 async function connectToDatabase() {
-  if (cachedClient) {
-    return cachedClient;
+  // Si ya tenemos conexión, reutilizarla
+  if (cachedClient && cachedDb) {
+    return { client: cachedClient, db: cachedDb };
   }
 
-  const client = await MongoClient.connect(process.env.MONGODB_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  });
+  // Verificar que existe MONGODB_URI
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI no está configurado en las variables de entorno');
+  }
 
-  cachedClient = client;
-  return client;
+  try {
+    // Crear nueva conexión
+    const client = await MongoClient.connect(process.env.MONGODB_URI);
+    const db = client.db('amanoryd');
+
+    // Cachear para siguientes requests
+    cachedClient = client;
+    cachedDb = db;
+
+    return { client, db };
+  } catch (error) {
+    console.error('Error conectando a MongoDB:', error);
+    throw new Error(`No se pudo conectar a la base de datos: ${error.message}`);
+  }
 }
 
 // Generar horarios disponibles
-function generarHorarios(inicio = '11:00', fin = '18:00', intervalo = 60) {
+function generarHorarios(inicio = '09:00', fin = '20:00', intervalo = 30) {
   const horarios = [];
   const [horaInicio, minInicio] = inicio.split(':').map(Number);
   const [horaFin, minFin] = fin.split(':').map(Number);
@@ -44,10 +58,12 @@ exports.handler = async (event) => {
     'Content-Type': 'application/json',
   };
 
+  // Manejar preflight CORS
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 200, headers, body: '' };
   }
 
+  // Solo permitir GET
   if (event.httpMethod !== 'GET') {
     return {
       statusCode: 405,
@@ -57,9 +73,13 @@ exports.handler = async (event) => {
   }
 
   try {
+    // Obtener parámetros
     const params = event.queryStringParameters || {};
     const fecha = params.fecha;
 
+    console.log('Consultando disponibilidad para fecha:', fecha);
+
+    // Validar fecha
     if (!fecha) {
       return {
         statusCode: 400,
@@ -68,21 +88,60 @@ exports.handler = async (event) => {
       };
     }
 
+    // Validar formato de fecha
+    const fechaRegex = /^\d{4}-\d{2}-\d{2}$/;
+    if (!fechaRegex.test(fecha)) {
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ error: 'Formato de fecha inválido. Use YYYY-MM-DD' }),
+      };
+    }
+
     // Conectar a MongoDB
-    const client = await connectToDatabase();
-    const db = client.db('amanoryd');
+    let connection;
+    try {
+      connection = await connectToDatabase();
+    } catch (dbError) {
+      console.error('Error de conexión a BD:', dbError);
+      return {
+        statusCode: 500,
+        headers,
+        body: JSON.stringify({ 
+          error: 'Error de conexión a la base de datos',
+          details: dbError.message 
+        }),
+      };
+    }
+
+    const { db } = connection;
     const reservas = db.collection('reservas');
 
-    // Obtener reservas confirmadas para la fecha
-    const reservasDelDia = await reservas
-      .find({
-        fecha: fecha,
-        estado: { $ne: 'cancelada' }
-      })
-      .toArray();
+    // Obtener reservas del día (excluyendo canceladas)
+    let reservasDelDia;
+    try {
+      reservasDelDia = await reservas
+        .find({
+          fecha: fecha,
+          estado: { $ne: 'cancelada' }
+        })
+        .toArray();
+      
+      console.log(`Reservas encontradas para ${fecha}:`, reservasDelDia.length);
+    } catch (queryError) {
+      console.error('Error en query de MongoDB:', queryError);
+      return {
+        statusCode: 500,
+        headers,
+        body: JSON.stringify({ 
+          error: 'Error consultando reservas',
+          details: queryError.message 
+        }),
+      };
+    }
 
     // Generar todos los horarios posibles
-    const todosLosHorarios = generarHorarios('11:00', '18:00', 60);
+    const todosLosHorarios = generarHorarios('09:00', '20:00', 30);
 
     // Filtrar horarios ocupados
     const horariosOcupados = reservasDelDia.map(r => r.hora);
@@ -91,24 +150,33 @@ exports.handler = async (event) => {
     );
 
     // Verificar si la fecha es hoy y filtrar horarios pasados
-    const fechaConsulta = new Date(fecha);
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-
     let horariosFinales = horariosDisponibles;
+    
+    try {
+      const fechaConsulta = new Date(fecha + 'T00:00:00');
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
 
-    if (fechaConsulta.getTime() === hoy.getTime()) {
-      const ahora = new Date();
-      const horaActual = ahora.getHours();
-      const minutoActual = ahora.getMinutes();
-      const minutoActualTotal = horaActual * 60 + minutoActual;
+      if (fechaConsulta.getTime() === hoy.getTime()) {
+        const ahora = new Date();
+        const horaActual = ahora.getHours();
+        const minutoActual = ahora.getMinutes();
+        const minutoActualTotal = horaActual * 60 + minutoActual;
 
-      horariosFinales = horariosDisponibles.filter(horario => {
-        const [h, m] = horario.split(':').map(Number);
-        const minutoHorario = h * 60 + m;
-        return minutoHorario > minutoActualTotal + 60; // 1 hora de anticipación
-      });
+        horariosFinales = horariosDisponibles.filter(horario => {
+          const [h, m] = horario.split(':').map(Number);
+          const minutoHorario = h * 60 + m;
+          return minutoHorario > minutoActualTotal + 60; // 1 hora de anticipación
+        });
+        
+        console.log(`Fecha es hoy. Filtrados ${horariosDisponibles.length - horariosFinales.length} horarios pasados`);
+      }
+    } catch (dateError) {
+      console.error('Error procesando fechas:', dateError);
+      // Continuar con horarios disponibles sin filtrar por hora actual
     }
+
+    console.log(`Horarios disponibles finales: ${horariosFinales.length}`);
 
     return {
       statusCode: 200,
@@ -123,13 +191,18 @@ exports.handler = async (event) => {
     };
 
   } catch (error) {
-    console.error('Error al obtener disponibilidad:', error);
+    // Error general no capturado
+    console.error('Error general en obtener-disponibilidad:', error);
+    console.error('Stack trace:', error.stack);
+    
     return {
       statusCode: 500,
       headers,
       body: JSON.stringify({
-        error: 'Error al obtener disponibilidad',
-        details: error.message
+        error: 'Error interno del servidor',
+        message: error.message,
+        // En desarrollo, incluir más detalles
+        ...(process.env.NODE_ENV === 'development' && { stack: error.stack })
       }),
     };
   }

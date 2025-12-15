@@ -1,24 +1,34 @@
 // Función para trackear eventos personalizados usando gtag existente
-export const logEvent = (category, action, label, value) => {
+export const logEvent = (eventName, eventParams = {}) => {
   if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('event', action, {
-      event_category: category,
-      event_label: label,
-      value: value
-    });
-    console.log('📊 Evento trackeado:', { category, action, label, value });
+    window.gtag('event', eventName, eventParams);
+    console.log('📊 GA Event:', eventName, eventParams);
+  } else {
+    console.warn('⚠️ gtag no disponible');
   }
 };
 
 // Evento específico para envío de formulario exitoso
 export const logFormSubmit = () => {
   if (typeof window !== 'undefined' && window.gtag) {
+    // Enviar el evento con el formato correcto de GA4
     window.gtag('event', 'form_submit', {
-      event_category: 'Formulario',
-      event_label: 'Formulario de contacto',
+      event_category: 'engagement',
+      event_label: 'contact_form',
+      form_name: 'Formulario de contacto',
       value: 1
     });
-    console.log('📊 Formulario enviado - Evento trackeado');
+    
+    // También enviar como conversión personalizada
+    window.gtag('event', 'contact_form_submission', {
+      event_category: 'Formulario',
+      event_label: 'Formulario de contacto completado',
+      value: 1
+    });
+    
+    console.log('✅ Eventos de formulario enviados a GA');
+  } else {
+    console.warn('⚠️ gtag no disponible para form_submit');
   }
 };
 
@@ -28,9 +38,10 @@ export const logFormError = (errorMessage) => {
     window.gtag('event', 'form_error', {
       event_category: 'Formulario',
       event_label: errorMessage,
+      error_type: 'form_submission_error',
       value: 0
     });
-    console.log('❌ Error formulario - Evento trackeado:', errorMessage);
+    console.log('❌ Error formulario trackeado:', errorMessage);
   }
 };
 
@@ -38,21 +49,34 @@ export const logFormError = (errorMessage) => {
 export const logFormStart = () => {
   if (typeof window !== 'undefined' && window.gtag) {
     window.gtag('event', 'form_start', {
-      event_category: 'Formulario',
-      event_label: 'Usuario empezó a llenar formulario'
+      event_category: 'engagement',
+      event_label: 'contact_form',
+      form_name: 'Formulario de contacto'
     });
-    console.log('📊 Usuario comenzó formulario');
+    console.log('📝 Usuario comenzó a llenar formulario');
   }
 };
 
 // Trackear clics en botones de contacto
 export const logContactClick = (type) => {
   if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('event', 'contact_click', {
+    window.gtag('event', 'contact_interaction', {
       event_category: 'Interacción',
-      event_label: type, // 'Teléfono' o 'Mapa'
+      event_label: type,
+      interaction_type: type.toLowerCase(),
       value: 1
     });
-    console.log('📊 Clic en contacto:', type);
+    console.log('📞 Clic en contacto:', type);
   }
+};
+
+// Función de debug para verificar que gtag está disponible
+export const checkGtagAvailable = () => {
+  if (typeof window !== 'undefined') {
+    console.log('🔍 gtag disponible:', !!window.gtag);
+    console.log('🔍 dataLayer disponible:', !!window.dataLayer);
+    console.log('🔍 dataLayer contenido:', window.dataLayer);
+    return !!window.gtag;
+  }
+  return false;
 };

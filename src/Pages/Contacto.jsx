@@ -1,8 +1,14 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Nav from "../components/nav/Nav";
 import Footer from "../components/footer/Footer";
 import { FaMapPin, FaPhoneVolume } from "react-icons/fa6";
-import { logFormSubmit, logFormError, logFormStart, logContactClick } from "../utils/analytics";
+import { 
+  logFormSubmit, 
+  logFormError, 
+  logFormStart, 
+  logContactClick,
+  checkGtagAvailable 
+} from "../utils/analytics";
 import "../Pages/styles/Contacto.css";
 
 const Contacto = () => {
@@ -10,8 +16,24 @@ const Contacto = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [formStarted, setFormStarted] = useState(false);
 
+  // Verificar que gtag esté disponible al montar el componente
+  useEffect(() => {
+    const checkAnalytics = () => {
+      const available = checkGtagAvailable();
+      if (available) {
+        console.log('✅ Google Analytics está listo');
+      } else {
+        console.warn('⚠️ Google Analytics no está disponible aún, reintentando...');
+        setTimeout(checkAnalytics, 1000);
+      }
+    };
+    
+    // Esperar un poco para que gtag se cargue
+    setTimeout(checkAnalytics, 500);
+  }, []);
+
   const handleDirectionsClick = () => {
-    // Trackear clic en mapa
+    console.log('🗺️ Clic en direcciones');
     logContactClick('Mapa');
     
     const latitude = "40.38026613327212";
@@ -21,12 +43,13 @@ const Contacto = () => {
   };
 
   const handlePhoneClick = () => {
-    // Trackear clic en teléfono
+    console.log('📞 Clic en teléfono');
     logContactClick('Teléfono');
   };
 
   const handleFormStart = () => {
     if (!formStarted) {
+      console.log('📝 Formulario iniciado');
       setFormStarted(true);
       logFormStart();
     }
@@ -45,9 +68,11 @@ const Contacto = () => {
       message: form.message.value,
     };
 
+    console.log('📤 Iniciando envío de formulario...');
+
     try {
       // Enviar a Netlify Forms
-      console.log('Enviando a Netlify Forms...');
+      console.log('1️⃣ Enviando a Netlify Forms...');
       const netlifyResponse = await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -63,26 +88,32 @@ const Contacto = () => {
       console.log('✅ Netlify Forms OK');
 
       // Enviar correo de confirmación
-      console.log('Enviando correo de confirmación...');
+      console.log('2️⃣ Enviando correo de confirmación...');
       const emailResponse = await fetch("/.netlify/functions/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
-      console.log('Status de email:', emailResponse.status);
       const emailResult = await emailResponse.json();
-      console.log('Respuesta de email:', emailResult);
 
       if (!emailResponse.ok) {
-        console.error('Error en envío de email:', emailResult);
+        console.error('❌ Error en envío de email:', emailResult);
         throw new Error(emailResult.error || emailResult.message || "Error al enviar el correo");
       }
 
       console.log('✅ Email enviado correctamente');
       
       // 🎯 TRACKEAR ENVÍO EXITOSO EN GOOGLE ANALYTICS
-      logFormSubmit();
+      console.log('3️⃣ Enviando evento a Google Analytics...');
+      console.log('📊 Verificando gtag antes de enviar evento...');
+      console.log('gtag disponible:', typeof window.gtag !== 'undefined');
+      
+      // Dar tiempo para que todo se procese
+      setTimeout(() => {
+        logFormSubmit();
+        console.log('✅ Evento form_submit enviado a GA');
+      }, 100);
       
       setFormStatus("¡Mensaje enviado correctamente! Recibirás un correo de confirmación en breve.");
       form.reset();

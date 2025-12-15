@@ -13,7 +13,6 @@ import Stats from "./components/stats/Stats";
 import Proveedores from "./components/proveedores/Proveedores";
 import Testimonios from "./components/testimonios/Testimonios";
 import Footer from "./components/footer/Footer";
-import SistemaReservas from "./components/SistemaReservas";
 
 import CookieConsent from "react-cookie-consent";
 
@@ -42,7 +41,6 @@ const Main = () => {
       <Servicios />
       <Profesionales />
       <Proyectos />
-      <SistemaReservas/>
       <Stats />
       <Testimonios />
       <Proveedores />

@@ -1,5 +1,54 @@
 # amanoryd.es
 
+# Sistema de Reservas - Amanoryd.es
+
+Sistema completo de reservas integrado con MongoDB Atlas para el sitio web de Amanoryd, desplegado en Netlify con Vite + React.
+
+## 📋 Características
+
+- ✅ Sistema de reservas en tiempo real
+- ✅ Gestión de disponibilidad
+- ✅ Panel de administración
+- ✅ Validación de fechas y horarios
+- ✅ Confirmación por email (opcional)
+- ✅ Backend serverless con Netlify Functions
+- ✅ Base de datos MongoDB Atlas
+
+## 🏗️ Arquitectura
+
+```
+Frontend (React/Vite) → Netlify Functions → MongoDB Atlas
+```
+
+## 📦 Estructura del Proyecto
+
+```
+amanoryd.es/
+├── netlify/
+│   └── functions/
+│       ├── crear-reserva.js
+│       ├── obtener-reservas.js
+│       ├── actualizar-reserva.js
+│       ├── eliminar-reserva.js
+│       └── obtener-disponibilidad.js
+├── src/
+│   ├── components/
+│   │   ├── SistemaReservas.jsx
+│   │   ├── FormularioReserva.jsx
+│   │   ├── CalendarioReservas.jsx
+│   │   └── PanelAdmin.jsx
+│   ├── hooks/
+│   │   └── useReservas.js
+│   └── utils/
+│       └── api.js
+├── netlify.toml
+└── package.json
+```
+
+## 📄 Licencia
+
+Privado - Amanoryd.es
+
 >[!INFO]
 >
 >React working in Vite (5.0.12) with HMR and some ESLint rules.

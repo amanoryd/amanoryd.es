@@ -2,11 +2,8 @@ const nodemailer = require('nodemailer');
 
 exports.handler = async (event, context) => {
   console.log('Función send-email iniciada');
-  console.log('Method:', event.httpMethod);
   
-  // Solo permitir POST
   if (event.httpMethod !== 'POST') {
-    console.log('Método no permitido');
     return {
       statusCode: 405,
       body: JSON.stringify({ message: 'Método no permitido' })
@@ -14,38 +11,51 @@ exports.handler = async (event, context) => {
   }
 
   try {
-    console.log('Body recibido:', event.body);
     const data = JSON.parse(event.body);
     const { name, email, phone, message } = data;
 
-    console.log('Datos parseados:', { name, email, phone });
+    console.log('Datos recibidos:', { name, email, phone });
 
     // Verificar variables de entorno
-    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-      console.error('Variables de entorno no configuradas');
-      throw new Error('Variables de entorno EMAIL_USER o EMAIL_PASS no están configuradas');
+    if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      console.error('Faltan variables de entorno');
+      throw new Error('Variables de entorno no configuradas correctamente');
     }
 
-    console.log('Email configurado:', process.env.EMAIL_USER);
+    console.log('Configurando SMTP con:', {
+      host: process.env.SMTP_HOST,
+      port: process.env.SMTP_PORT,
+      user: process.env.SMTP_USER
+    });
 
-    // Configurar el transportador de correo
+    // Configurar transporter con authsmtp.securemail.pro
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: process.env.SMTP_HOST,
+      port: parseInt(process.env.SMTP_PORT),
+      secure: true, // true para puerto 465
       auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
+      },
+      tls: {
+        rejectUnauthorized: false
       }
     });
 
-    console.log('Transporter creado');
+    console.log('Transporter creado, verificando conexión...');
 
-    // Verificar la conexión
-    await transporter.verify();
-    console.log('Conexión SMTP verificada');
+    // Verificar conexión SMTP
+    try {
+      await transporter.verify();
+      console.log('Conexión SMTP verificada exitosamente');
+    } catch (verifyError) {
+      console.error('Error al verificar SMTP:', verifyError);
+      throw verifyError;
+    }
 
     // Correo de confirmación para el cliente
     const mailOptionsCliente = {
-      from: '"Amano Reformas y Decoración" <' + process.env.EMAIL_USER + '>',
+      from: '"Amano Reformas y Decoración" <amanoryd@amanoryd.es>',
       to: email,
       subject: 'Hemos recibido tu mensaje - Amano Reformas',
       html: `
@@ -72,7 +82,7 @@ exports.handler = async (event, context) => {
               <p>Hola <strong>${name}</strong>,</p>
               <p>Hemos recibido tu mensaje correctamente y nos pondremos en contacto contigo lo antes posible.</p>
               
-              <h3 style="color: #2c3e50; margin-top: 30px;">Resumen de tu consulta:</h3>
+              <h3 style="color: #2c3e50; margin-top: 30px;">📋 Resumen de tu consulta:</h3>
               <div class="info-box">
                 <p style="margin: 5px 0;"><strong>Nombre:</strong> ${name}</p>
                 <p style="margin: 5px 0;"><strong>Email:</strong> ${email}</p>
@@ -85,7 +95,7 @@ exports.handler = async (event, context) => {
               <p>Responderemos tu consulta en un plazo máximo de 24-48 horas laborables.</p>
               
               <div style="text-align: center;">
-                <a href="tel:+34917857716" class="button">Llámanos: +34 917 85 77 16</a>
+                <a href="tel:+34917857716" class="button">📞 Llámanos: +34 917 85 77 16</a>
               </div>
             </div>
             <div class="footer">
@@ -93,6 +103,7 @@ exports.handler = async (event, context) => {
               <p style="margin: 5px 0;">Calle Historias de la Radio 3, Portal 4 (Local)</p>
               <p style="margin: 5px 0;">28018 Madrid</p>
               <p style="margin: 5px 0;">Tel: +34 917 85 77 16 | Móvil: +34 603 03 03 16</p>
+              <p style="margin: 15px 0 5px 0;"><a href="https://amanoryd.es" style="color: #3498db; text-decoration: none;">www.amanoryd.es</a></p>
             </div>
           </div>
         </body>
@@ -100,30 +111,46 @@ exports.handler = async (event, context) => {
       `
     };
 
-    // Correo de notificación para la empresa
+    // Correo de notificación para ti
     const mailOptionsEmpresa = {
-      from: '"Formulario Web Amano" <' + process.env.EMAIL_USER + '>',
-      to: process.env.EMAIL_USER,
-      subject: 'Nuevo mensaje de contacto de ' + name,
+      from: '"Formulario Web" <amanoryd@amanoryd.es>',
+      to: 'amanoryd@amanoryd.es',
+      replyTo: email, // Permite responder directamente al cliente
+      subject: '🔔 Nuevo mensaje de contacto de ' + name,
       html: `
-        <h2>Nuevo mensaje del formulario de contacto</h2>
-        <p><strong>Nombre:</strong> ${name}</p>
-        <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-        <p><strong>Teléfono:</strong> <a href="tel:${phone}">${phone}</a></p>
-        <p><strong>Mensaje:</strong></p>
-        <div style="background-color: #f0f0f0; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${message}</div>
-        <hr>
-        <p><small>Enviado desde el formulario de contacto web</small></p>
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px;">
+            Nuevo mensaje del formulario de contacto
+          </h2>
+          
+          <div style="background-color: #f8f9fa; padding: 20px; border-radius: 5px; margin: 20px 0;">
+            <p style="margin: 10px 0;"><strong>👤 Nombre:</strong> ${name}</p>
+            <p style="margin: 10px 0;"><strong>📧 Email:</strong> <a href="mailto:${email}" style="color: #3498db;">${email}</a></p>
+            <p style="margin: 10px 0;"><strong>📱 Teléfono:</strong> <a href="tel:${phone}" style="color: #3498db;">${phone}</a></p>
+          </div>
+          
+          <div style="background-color: #fff; border-left: 4px solid #3498db; padding: 15px; margin: 20px 0;">
+            <p style="margin: 0 0 10px 0;"><strong>💬 Mensaje:</strong></p>
+            <p style="margin: 0; white-space: pre-wrap; line-height: 1.6;">${message}</p>
+          </div>
+          
+          <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
+          
+          <p style="color: #777; font-size: 12px; text-align: center;">
+            Enviado desde www.amanoryd.es<br>
+            ${new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })}
+          </p>
+        </div>
       `
     };
 
-    console.log('Enviando correo al cliente...');
+    console.log('Enviando correo de confirmación al cliente...');
     const infoCliente = await transporter.sendMail(mailOptionsCliente);
-    console.log('Correo enviado al cliente:', infoCliente.messageId);
+    console.log('✅ Correo enviado al cliente:', infoCliente.messageId);
 
-    console.log('Enviando correo a la empresa...');
+    console.log('Enviando notificación a la empresa...');
     const infoEmpresa = await transporter.sendMail(mailOptionsEmpresa);
-    console.log('Correo enviado a la empresa:', infoEmpresa.messageId);
+    console.log('✅ Correo enviado a la empresa:', infoEmpresa.messageId);
 
     return {
       statusCode: 200,
@@ -132,15 +159,15 @@ exports.handler = async (event, context) => {
       },
       body: JSON.stringify({ 
         message: 'Correos enviados exitosamente',
-        clientMessageId: infoCliente.messageId,
-        companyMessageId: infoEmpresa.messageId
+        success: true
       })
     };
 
   } catch (error) {
-    console.error('Error completo:', error);
-    console.error('Error stack:', error.stack);
+    console.error('❌ Error completo:', error);
+    console.error('Error name:', error.name);
     console.error('Error message:', error.message);
+    console.error('Error stack:', error.stack);
     
     return {
       statusCode: 500,
@@ -150,7 +177,7 @@ exports.handler = async (event, context) => {
       body: JSON.stringify({ 
         message: 'Error al enviar el correo', 
         error: error.message,
-        details: error.toString()
+        success: false
       })
     };
   }

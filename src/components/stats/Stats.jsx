@@ -21,7 +21,6 @@ const Stats = () => {
               <>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  xmlns:xlink="http://www.w3.org/1999/xlink"
                   viewBox="0 0 380 380"
                 >
                   <circle
@@ -73,7 +72,6 @@ const Stats = () => {
               <>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  xmlns:xlink="http://www.w3.org/1999/xlink"
                   viewBox="0 0 380 380"
                 >
                   <circle
@@ -114,7 +112,7 @@ const Stats = () => {
             >
               Clientes
               <br />
-              satsfechos
+              satisfechos
             </p>
           </div>
 
@@ -126,7 +124,6 @@ const Stats = () => {
               <>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  xmlns:xlink="http://www.w3.org/1999/xlink"
                   viewBox="0 0 380 380"
                 >
                   <circle

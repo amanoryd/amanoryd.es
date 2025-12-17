@@ -143,7 +143,7 @@ function Hero() {
             ref={(el) => (videoRefs.current[index] = el)}
             className={`video-slide ${index === activeSlide ? "active" : ""}`}
             src={getVideoSrc(index)}
-            preload="auto"
+            preload="none"
             muted
             playsInline
           />

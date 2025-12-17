@@ -8,18 +8,46 @@
   background: rgba(0, 0, 0, 0.25);
   padding: 1.5%;
   border-radius: 15px;
-  width: 90vh;
+  width: 90vw;
+  max-width: 1080px;
+  aspect-ratio: 3/2;
+  max-height: 90vh;
 }
 
 .popup-content {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	height: 100%;
+	width: 100%;
 }
 
 .popup-content button {
-	margin-top: 8px;
-	padding: 0 5px;
+	position: absolute;
+	top: 15px;
+	right: 15px;
+	z-index: 1000;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	background: rgba(255, 255, 255, 0.9);
+	color: #000;
+	border: none;
+	border-radius: 50%;
+	font-weight: bold;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	font-size: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.popup-content button:hover {
+	background: rgba(255, 255, 255, 1);
+	transform: scale(1.1);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .popup-container video {
@@ -30,4 +58,13 @@
   width: 100%;
   object-fit: cover;
   border-radius: 15px;
+}
+
+@media (max-aspect-ratio: 1) {
+	.popup-container {
+		width: 90vw;
+		max-width: 800px;
+		aspect-ratio: 2/3;
+		max-height: 90vh;
+	}
 }

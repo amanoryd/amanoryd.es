@@ -28,13 +28,13 @@ function Nav() {
       <div className={`menu-btn ${menuOpen ? "active" : ""}`} onClick={toggleMenu}>
         <div className={`navigation ${menuOpen ? "active" : ""}`}>
           <div className="navigation-items">
-            <Link to="/">Inicio</ Link>
+            <Link to="/">Inicio</Link>
             <Link to="/" onClick={handleLinkToServices}>Servicios</Link>
             <Link to="/proyectos">Proyectos</Link>
             <Link to="/blog">Blog</Link>
             <Link to="/contacto">Contacto</Link>
             <a href="https://wa.me/34603030316" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              </div>
+          </div>
           </div>
       </div>
     </header>

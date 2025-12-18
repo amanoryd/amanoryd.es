@@ -11,34 +11,41 @@ import GaleriaPage from "./src/Pages/GaleriaPage";
 import AppReservas from "./src/Pages/AppReservas";
 // import Servicios from "./src/components/servicios/Servicios";
 
+import Layout from "./src/Layout";
+
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Main />,
-  },
-	{
-    path: "blog",
-    element: <BlogPage />,
-  },
-  {
-    path: "contacto",
-    element: <Contacto />
-  },
-  {
-    path: "cookies",
-    element: <CookiesPolicy />
-  },
-  {
-    path: "privacy",
-    element: <PrivacyPolicy />
-  },
-  {
-    path: "proyectos",
-    element: <GaleriaPage />
-  },
-  {
-    path: "reservas",
-    element: <AppReservas />
+    element: <Layout />,
+    children: [
+      {
+        path: "/",
+        element: <Main />,
+      },
+      {
+        path: "blog",
+        element: <BlogPage />,
+      },
+      {
+        path: "contacto",
+        element: <Contacto />
+      },
+      {
+        path: "cookies",
+        element: <CookiesPolicy />
+      },
+      {
+        path: "privacy",
+        element: <PrivacyPolicy />
+      },
+      {
+        path: "proyectos",
+        element: <GaleriaPage />
+      },
+      {
+        path: "reservas",
+        element: <AppReservas />
+      }
+    ]
   }
 ]);
 

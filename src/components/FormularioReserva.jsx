@@ -46,6 +46,13 @@ const FormularioReserva = ({ onReservaExitosa }) => {
   // Obtener fecha mínima (hoy)
   const fechaMinima = new Date().toISOString().split('T')[0];
 
+  // Función para validar si un día es permitido (martes, miércoles, jueves)
+  const esDiaPermitido = (fecha) => {
+    const date = new Date(fecha + 'T00:00:00');
+    const diaSemana = date.getDay(); // 0=Domingo, 1=Lunes, 2=Martes, 3=Miércoles, 4=Jueves, 5=Viernes, 6=Sábado
+    return diaSemana >= 2 && diaSemana <= 4; // Solo martes, miércoles y jueves
+  };
+
   // Cargar disponibilidad cuando cambia la fecha
   useEffect(() => {
     if (formData.fecha) {
@@ -57,6 +64,15 @@ const FormularioReserva = ({ onReservaExitosa }) => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    
+    // Si se está cambiando la fecha, validar que sea un día permitido
+    if (name === 'fecha' && value) {
+      if (!esDiaPermitido(value)) {
+        setValidacionError('Solo se pueden hacer reservas los martes, miércoles y jueves.');
+        return;
+      }
+    }
+    
     setFormData(prev => ({ ...prev, [name]: value }));
     limpiarError();
     setValidacionError('');
@@ -238,6 +254,9 @@ const FormularioReserva = ({ onReservaExitosa }) => {
               style={styles.input}
               required
             />
+            <small style={styles.textoAyuda}>
+              Solo martes, miércoles y jueves. Horarios: 10:30-14:00 y 16:00-18:00
+            </small>
           </div>
 
           <div style={styles.campoMitad}>

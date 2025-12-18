@@ -30,16 +30,28 @@ async function connectToDatabase() {
   }
 }
 
-// Generar horarios disponibles
-function generarHorarios(inicio = '09:00', fin = '20:00', intervalo = 30) {
+// Generar horarios disponibles según las franjas permitidas
+function generarHorarios() {
   const horarios = [];
-  const [horaInicio, minInicio] = inicio.split(':').map(Number);
-  const [horaFin, minFin] = fin.split(':').map(Number);
+  const intervalo = 30; // minutos
   
-  let minutoActual = horaInicio * 60 + minInicio;
-  const minutoFinal = horaFin * 60 + minFin;
+  // Franja de mañana: 10:30 - 14:00
+  let minutoActual = 10 * 60 + 30; // 10:30
+  const finManana = 14 * 60; // 14:00
   
-  while (minutoActual <= minutoFinal - intervalo) {
+  while (minutoActual <= finManana - intervalo) {
+    const horas = Math.floor(minutoActual / 60);
+    const minutos = minutoActual % 60;
+    const horario = `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}`;
+    horarios.push(horario);
+    minutoActual += intervalo;
+  }
+  
+  // Franja de tarde: 16:00 - 18:00
+  minutoActual = 16 * 60; // 16:00
+  const finTarde = 18 * 60; // 18:00
+  
+  while (minutoActual <= finTarde - intervalo) {
     const horas = Math.floor(minutoActual / 60);
     const minutos = minutoActual % 60;
     const horario = `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}`;
@@ -48,6 +60,15 @@ function generarHorarios(inicio = '09:00', fin = '20:00', intervalo = 30) {
   }
   
   return horarios;
+}
+
+// Validar que el día de la semana sea permitido (solo martes, miércoles y jueves)
+function esDiaPermitido(fecha) {
+  const date = new Date(fecha + 'T00:00:00');
+  const diaSemana = date.getDay(); // 0=Domingo, 1=Lunes, 2=Martes, 3=Miércoles, 4=Jueves, 5=Viernes, 6=Sábado
+  
+  // Solo permitir martes (2), miércoles (3) y jueves (4)
+  return diaSemana >= 2 && diaSemana <= 4;
 }
 
 export const handler = async (event) => {
@@ -98,6 +119,17 @@ export const handler = async (event) => {
       };
     }
 
+    // Validar que sea un día permitido (martes, miércoles o jueves)
+    if (!esDiaPermitido(fecha)) {
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ 
+          error: 'Día no permitido. Solo se pueden hacer reservas los martes, miércoles y jueves.' 
+        }),
+      };
+    }
+
     // Conectar a MongoDB
     let connection;
     try {
@@ -140,8 +172,8 @@ export const handler = async (event) => {
       };
     }
 
-    // Generar todos los horarios posibles
-    const todosLosHorarios = generarHorarios('09:00', '20:00', 30);
+    // Generar todos los horarios posibles según las franjas permitidas
+    const todosLosHorarios = generarHorarios();
 
     // Filtrar horarios ocupados
     const horariosOcupados = reservasDelDia.map(r => r.hora);

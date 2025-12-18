@@ -85,6 +85,35 @@ export const handler = async (event) => {
       };
     }
 
+    // Validar que sea un día permitido (martes, miércoles o jueves)
+    const diaSemana = fechaReserva.getDay();
+    if (diaSemana < 2 || diaSemana > 4) {
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ error: 'Solo se pueden hacer reservas los martes, miércoles y jueves' }),
+      };
+    }
+
+    // Validar que la hora esté dentro de las franjas permitidas
+    const [horas, minutos] = hora.split(':').map(Number);
+    const minutosTotales = horas * 60 + minutos;
+    
+    // Franja mañana: 10:30 - 14:00 (630 - 840 minutos)
+    // Franja tarde: 16:00 - 18:00 (960 - 1080 minutos)
+    const enFranjaManana = minutosTotales >= 630 && minutosTotales < 840;
+    const enFranjaTarde = minutosTotales >= 960 && minutosTotales < 1080;
+    
+    if (!enFranjaManana && !enFranjaTarde) {
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ 
+          error: 'Horario no permitido. Horarios disponibles: 10:30-14:00 y 16:00-18:00' 
+        }),
+      };
+    }
+
     // Conectar a MongoDB
     const client = await connectToDatabase();
     const db = client.db('amanoryd');

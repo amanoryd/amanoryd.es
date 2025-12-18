@@ -81,11 +81,129 @@ function useInterval(callback, delay) {
   }, [delay]);
 }
 
-// ==================== COMPONENT ====================
+/**
+ * Hook personalizado para manejar la carga optimizada de videos
+ */
+function useVideoLoader(videoRefs, activeSlide, orientation) {
+  const loadedVideosRef = useRef(new Set());
+  const videoSources = useRef(new Map());
+
+  // Generar rutas de videos y memorizarlas
+  useEffect(() => {
+    videoSources.current.clear();
+
+    for (let i = 0; i < TOTAL_SLIDES; i++) {
+      let src;
+      if (!isMobile) {
+        src = `/${i}.mp4`;
+      } else {
+        const orientationType = orientation === ORIENTATION_VERTICAL ? "vertical" : "horizontal";
+        src = `/video-movil-${orientationType}-${i}.mp4`;
+      }
+      videoSources.current.set(i, src);
+    }
+
+    // Limpiar videos cargados cuando cambia la orientación
+    loadedVideosRef.current.clear();
+
+    // Forzar recarga de videos con nuevas rutas
+    videoRefs.current.forEach((video, index) => {
+      if (video) {
+        video.src = videoSources.current.get(index);
+      }
+    });
+  }, [orientation, videoRefs]);
+
+  // Cargar y reproducir videos según el slide activo
+  useEffect(() => {
+    const nextSlide = (activeSlide + 1) % TOTAL_SLIDES;
+
+    videoRefs.current.forEach((video, index) => {
+      if (!video) return;
+
+      const shouldLoad = (index === activeSlide || index === nextSlide);
+      const isLoaded = loadedVideosRef.current.has(index);
+
+      // Cargar video SOLO si es necesario y NO ha sido cargado
+      if (shouldLoad && !isLoaded) {
+        console.log(`[Hero] Cargando video ${index} por primera vez`);
+        video.load();
+        loadedVideosRef.current.add(index);
+      }
+
+      // Manejar reproducción
+      if (index === activeSlide) {
+        video.play().catch((err) => console.log("Error playing video:", err));
+      } else {
+        video.pause();
+      }
+    });
+  }, [activeSlide, videoRefs]);
+
+  return videoSources;
+}
+
+// ==================== SUB-COMPONENTS ====================
+/**
+ * Componente para renderizar el contenido de un slide
+ */
+const SlideContent = ({ slide, isActive }) => (
+  <div className={`content ${isActive ? "active" : ""}`}>
+    <h1>
+      {slide.title}
+      <br />
+      <span>{slide.subtitle}</span>
+    </h1>
+    {slide.description && (
+      <div className="container-text">
+        <p>{slide.description}</p>
+      </div>
+    )}
+  </div>
+);
+
+/**
+ * Componente para renderizar los iconos de redes sociales
+ */
+const SocialMediaIcons = () => (
+  <div className="media-icons">
+    {SOCIAL_MEDIA_LINKS.map((link, index) => (
+      <a
+        key={`social-${index}`}
+        href={link.href}
+        aria-label={link.label}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <FontAwesomeIcon icon={link.icon} />
+      </a>
+    ))}
+  </div>
+);
+
+/**
+ * Componente para renderizar la navegación del slider
+ */
+const SliderNavigation = ({ activeSlide, onSlideChange }) => (
+  <div className="slider-navigation">
+    {Array.from({ length: TOTAL_SLIDES }, (_, index) => (
+      <div
+        key={`nav-${index}`}
+        className={`nav-btn ${index === activeSlide ? "active" : ""}`}
+        onClick={() => onSlideChange(index)}
+      />
+    ))}
+  </div>
+);
+
+// ==================== MAIN COMPONENT ====================
 function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [orientation, setOrientation] = useState(window.orientation);
   const videoRefs = useRef([]);
+
+  // Hook personalizado para manejar la carga de videos
+  const videoSources = useVideoLoader(videoRefs, activeSlide, orientation);
 
   // Manejar cambios de orientación de pantalla
   useEffect(() => {
@@ -97,52 +215,32 @@ function Hero() {
     return () => window.removeEventListener("orientationchange", handleOrientationChange);
   }, []);
 
-  // Precargar videos (actual y siguiente) y manejar reproducción
-  useEffect(() => {
-    const nextSlide = (activeSlide + 1) % TOTAL_SLIDES;
-
-    videoRefs.current.forEach((video, index) => {
-      if (!video) return;
-
-      // Precargar video actual y siguiente
-      if (index === activeSlide || index === nextSlide) {
-        video.load();
-      }
-
-      // Reproducir solo el video activo
-      if (index === activeSlide) {
-        video.play().catch((err) => console.log("Error playing video:", err));
-      } else {
-        video.pause();
-      }
-    });
-  }, [activeSlide]);
-
   // Cambiar al siguiente slide automáticamente
   useInterval(() => {
     setActiveSlide((prev) => (prev + 1) % TOTAL_SLIDES);
   }, SLIDE_INTERVAL);
 
-  // Obtener la ruta del video según dispositivo y orientación
-  const getVideoSrc = (index) => {
-    if (!isMobile) {
-      return `/${index}.mp4`;
-    }
-
-    const orientationType = orientation === ORIENTATION_VERTICAL ? "vertical" : "horizontal";
-    return `/video-movil-${orientationType}-${index}.mp4`;
-  };
+  // Limpiar videos al desmontar el componente
+  useEffect(() => {
+    return () => {
+      videoRefs.current.forEach((video) => {
+        if (video) {
+          video.pause();
+        }
+      });
+    };
+  }, []);
 
   return (
     <section className="mainHero">
       <div className="home">
-        {/* Videos */}
+        {/* Videos de fondo */}
         {Array.from({ length: TOTAL_SLIDES }, (_, index) => (
           <video
             key={`video-${index}`}
             ref={(el) => (videoRefs.current[index] = el)}
             className={`video-slide ${index === activeSlide ? "active" : ""}`}
-            src={getVideoSrc(index)}
+            src={videoSources.current.get(index)}
             preload="none"
             muted
             playsInline
@@ -151,48 +249,21 @@ function Hero() {
 
         {/* Contenido de cada slide */}
         {SLIDE_CONTENT.map((slide, index) => (
-          <div
+          <SlideContent
             key={`content-${index}`}
-            className={`content ${index === activeSlide ? "active" : ""}`}
-          >
-            <h1>
-              {slide.title}
-              <br />
-              <span>{slide.subtitle}</span>
-            </h1>
-            {slide.description && (
-              <div className="container-text">
-                <p>{slide.description}</p>
-              </div>
-            )}
-          </div>
+            slide={slide}
+            isActive={index === activeSlide}
+          />
         ))}
 
         {/* Iconos de redes sociales */}
-        <div className="media-icons">
-          {SOCIAL_MEDIA_LINKS.map((link, index) => (
-            <a
-              key={`social-${index}`}
-              href={link.href}
-              aria-label={link.label}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FontAwesomeIcon icon={link.icon} />
-            </a>
-          ))}
-        </div>
+        <SocialMediaIcons />
 
         {/* Navegación del slider */}
-        <div className="slider-navigation">
-          {Array.from({ length: TOTAL_SLIDES }, (_, index) => (
-            <div
-              key={`nav-${index}`}
-              className={`nav-btn ${index === activeSlide ? "active" : ""}`}
-              onClick={() => setActiveSlide(index)}
-            />
-          ))}
-        </div>
+        <SliderNavigation
+          activeSlide={activeSlide}
+          onSlideChange={setActiveSlide}
+        />
       </div>
     </section>
   );

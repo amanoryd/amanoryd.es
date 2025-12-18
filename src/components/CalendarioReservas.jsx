@@ -213,7 +213,6 @@ const CalendarioReservas = ({ readOnly = true }) => {
       </div>
     </div>
   );
-};
 
 const styles = {
   container: {

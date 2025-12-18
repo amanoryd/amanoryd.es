@@ -35,3 +35,4 @@ src/animations.js
 # Local Netlify folder
 .netlify
 .env
+docs/PERFORMANCE_OPTIMIZATION.md

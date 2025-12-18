@@ -31,29 +31,20 @@ const SistemaReservas = ({ modoInicial = 'cliente' }) => {
             📅 Nueva Reserva
           </button>
 
-          {/* Opción: Mis Reservas (solo usuarios autenticados) */}
-          {isAuthenticated && !isAdmin && (
-            <button
-              onClick={() => setModoVista('mis-reservas')}
-              style={{
-                ...styles.botonMenu,
-                ...(modoVista === 'mis-reservas' ? styles.botonMenuActivo : {}),
-              }}
-            >
-              📋 Mis Reservas
-            </button>
-          )}
+
 
           {/* Opción: Todas las Reservas (solo para visualización sin editar) */}
-          <button
-            onClick={() => setModoVista('calendario')}
-            style={{
-              ...styles.botonMenu,
-              ...(modoVista === 'calendario' ? styles.botonMenuActivo : {}),
-            }}
-          >
-            📅 Ver Calendario
-          </button>
+          {(isAuthenticated || isAdmin) && (
+            <button
+              onClick={() => setModoVista('calendario')}
+              style={{
+                ...styles.botonMenu,
+                ...(modoVista === 'calendario' ? styles.botonMenuActivo : {}),
+              }}
+            >
+              📅 {isAdmin ? 'Ver Todas' : 'Mis Reservas'}
+            </button>
+          )}
 
           {/* Opción: Panel Admin (solo admin) */}
           {isAdmin && (
@@ -84,7 +75,7 @@ const SistemaReservas = ({ modoInicial = 'cliente' }) => {
                 if (isAuthenticated && !isAdmin) {
                   setTimeout(() => {
                     if (window.confirm('¿Quieres ver tus reservas?')) {
-                      setModoVista('mis-reservas');
+                      setModoVista('calendario');
                     }
                   }, 2000);
                 }

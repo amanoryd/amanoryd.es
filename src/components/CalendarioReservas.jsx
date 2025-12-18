@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useReservas } from '../hooks/useReservas';
+import { useAuth } from '../hooks/useAuth';
 
-const CalendarioReservas = () => {
+const CalendarioReservas = ({ readOnly = true }) => {
   const { obtenerReservas, reservas, cargando, error } = useReservas();
+  const { user, isAdmin } = useAuth();
   const [fechaSeleccionada, setFechaSeleccionada] = useState('');
   const [filtroEstado, setFiltroEstado] = useState('todas');
 
@@ -12,28 +14,48 @@ const CalendarioReservas = () => {
     const primerDia = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
     const ultimoDia = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0);
 
-    obtenerReservas({
+    let filtros = {
       fechaInicio: primerDia.toISOString().split('T')[0],
       fechaFin: ultimoDia.toISOString().split('T')[0],
-    });
-  }, [obtenerReservas]);
+    };
+
+    if (!isAuthenticated) return;
+
+    // Si no es admin, filtrar por email del usuario
+    if (!isAdmin && user?.email) {
+      filtros.email = user.email;
+    }
+
+    obtenerReservas(filtros);
+  }, [obtenerReservas, isAdmin, user, isAuthenticated]);
 
   const handleFiltrarPorFecha = (e) => {
+    if (!isAuthenticated) return;
     const fecha = e.target.value;
     setFechaSeleccionada(fecha);
 
     if (fecha) {
-      obtenerReservas({ fecha });
+      let filtros = { fecha };
+      if (!isAdmin && user?.email) {
+        filtros.email = user.email;
+      }
+      obtenerReservas(filtros);
     } else {
       // Si no hay fecha, cargar reservas del mes actual
       const hoy = new Date();
       const primerDia = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
       const ultimoDia = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0);
 
-      obtenerReservas({
+      let filtros = {
         fechaInicio: primerDia.toISOString().split('T')[0],
         fechaFin: ultimoDia.toISOString().split('T')[0],
-      });
+      };
+
+      if (!isAdmin && user?.email) {
+        filtros.email = user.email;
+      }
+
+      obtenerReservas(filtros);
     }
   };
 
@@ -71,9 +93,29 @@ const CalendarioReservas = () => {
     });
   };
 
+
+
+  };
+  
+  if (!isAuthenticated && !isAdmin) {
+    return (
+      <div style={styles.container}>
+        <h2 style={styles.titulo}>Calendario de Reservas</h2>
+        <div style={{ textAlign: 'center', padding: '40px', backgroundColor: '#fff', borderRadius: '8px' }}>
+          <p style={{ marginBottom: '20px', color: '#666' }}>
+            Debes iniciar sesión para ver tus reservas.
+          </p>
+          <p style={{ fontSize: '14px', color: '#888' }}>
+             (Si eres administrador, inicia sesión para ver todas las reservas)
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div style={styles.container}>
-      <h2 style={styles.titulo}>Calendario de Reservas</h2>
+      <h2 style={styles.titulo}>{isAdmin ? 'Calendario de Reservas (Admin)' : 'Mis Reservas'}</h2>
 
       <div style={styles.filtros}>
         <div style={styles.filtroGrupo}>
@@ -118,6 +160,11 @@ const CalendarioReservas = () => {
         </div>
       ) : (
         <div style={styles.listaReservas}>
+          {!isAdmin && reservasFiltradas.length === 0 && (
+            <div style={styles.sinReservas}>
+              <p>No tienes reservas registradas.</p>
+            </div>
+          )}
           {reservasFiltradas.map((reserva) => (
             <div key={reserva.id} style={styles.tarjetaReserva}>
               <div style={styles.reservaHeader}>

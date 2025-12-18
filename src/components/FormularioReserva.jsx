@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useReservas } from '../hooks/useReservas';
+import { useAuth } from '../hooks/useAuth';
 
 // Configuración de servicios
 const SERVICIOS = [
@@ -16,6 +17,8 @@ const FormularioReserva = ({ onReservaExitosa }) => {
     limpiarError 
   } = useReservas();
 
+  const { user, isAuthenticated, login } = useAuth();
+
   const [formData, setFormData] = useState({
     nombre: '',
     email: '',
@@ -25,6 +28,17 @@ const FormularioReserva = ({ onReservaExitosa }) => {
     servicio: '',
     notas: '',
   });
+
+  // Pre-llenar datos del usuario si está autenticado
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      setFormData(prev => ({
+        ...prev,
+        nombre: user.name || '',
+        email: user.email || '',
+      }));
+    }
+  }, [isAuthenticated, user]);
 
   const [mensajeExito, setMensajeExito] = useState('');
   const [validacionError, setValidacionError] = useState('');
@@ -118,6 +132,25 @@ const FormularioReserva = ({ onReservaExitosa }) => {
       console.error('Error al crear reserva:', err);
     }
   };
+
+  if (!isAuthenticated) {
+    return (
+      <div style={styles.container}>
+        <h2 style={styles.titulo}>Reserva tu Cita</h2>
+        <div style={{ textAlign: 'center', padding: '20px' }}>
+          <p style={{ marginBottom: '20px', fontSize: '16px', color: '#666' }}>
+            Necesitas iniciar sesión para realizar una reserva.
+          </p>
+          <button 
+            onClick={() => login()}
+            style={styles.boton}
+          >
+            Iniciar Sesión
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div style={styles.container}>

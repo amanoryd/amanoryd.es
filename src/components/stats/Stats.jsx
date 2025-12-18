@@ -114,7 +114,7 @@ const Stats = () => {
             >
               Clientes
               <br />
-              satsfechos
+              satisfechos
             </p>
           </div>
 

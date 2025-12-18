@@ -4,7 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 
 const CalendarioReservas = ({ readOnly = true }) => {
   const { obtenerReservas, reservas, cargando, error } = useReservas();
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, isAuthenticated } = useAuth(); // ✅ Añadido isAuthenticated
   const [fechaSeleccionada, setFechaSeleccionada] = useState('');
   const [filtroEstado, setFiltroEstado] = useState('todas');
 
@@ -91,11 +91,7 @@ const CalendarioReservas = ({ readOnly = true }) => {
       month: 'long',
       day: 'numeric',
     });
-  };
-
-
-
-  };
+  }; // ✅ Eliminado el cierre extra
   
   if (!isAuthenticated && !isAdmin) {
     return (
@@ -106,7 +102,7 @@ const CalendarioReservas = ({ readOnly = true }) => {
             Debes iniciar sesión para ver tus reservas.
           </p>
           <p style={{ fontSize: '14px', color: '#888' }}>
-             (Si eres administrador, inicia sesión para ver todas las reservas)
+            (Si eres administrador, inicia sesión para ver todas las reservas)
           </p>
         </div>
       </div>
@@ -213,6 +209,7 @@ const CalendarioReservas = ({ readOnly = true }) => {
       </div>
     </div>
   );
+};
 
 const styles = {
   container: {

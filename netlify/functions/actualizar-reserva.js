@@ -110,13 +110,14 @@ export const handler = async (event) => {
     delete datosActualizacion.fechaCreacion;
 
     // Actualizar reserva
-    const resultado = await reservas.findOneAndUpdate(
+    // Actualizar reserva
+    const reservaActualizada = await reservas.findOneAndUpdate(
       { _id: new ObjectId(id) },
       { $set: datosActualizacion },
       { returnDocument: 'after' }
     );
 
-    if (!resultado.value) {
+    if (!reservaActualizada) {
       return {
         statusCode: 404,
         headers,
@@ -131,8 +132,8 @@ export const handler = async (event) => {
         success: true,
         message: 'Reserva actualizada exitosamente',
         reserva: {
-          id: resultado.value._id.toString(),
-          ...resultado.value
+          id: reservaActualizada._id.toString(),
+          ...reservaActualizada
         }
       }),
     };

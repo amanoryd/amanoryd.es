@@ -88,7 +88,8 @@ export const handler = async (event) => {
 
     } else {
       // Cancelar (cambiar estado)
-      const resultado = await reservas.findOneAndUpdate(
+      // Cancelar (cambiar estado)
+      const reservaCancelada = await reservas.findOneAndUpdate(
         { _id: new ObjectId(id) },
         { 
           $set: { 
@@ -99,7 +100,7 @@ export const handler = async (event) => {
         { returnDocument: 'after' }
       );
 
-      if (!resultado.value) {
+      if (!reservaCancelada) {
         return {
           statusCode: 404,
           headers,
@@ -114,8 +115,8 @@ export const handler = async (event) => {
           success: true,
           message: 'Reserva cancelada exitosamente',
           reserva: {
-            id: resultado.value._id.toString(),
-            ...resultado.value
+            id: reservaCancelada._id.toString(),
+            ...reservaCancelada
           }
         }),
       };

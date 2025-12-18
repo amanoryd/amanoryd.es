@@ -1,17 +1,31 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import Main from "./src/Main";
-import BlogPage from "./src/Pages/BlogPage";
-import Contacto from "./src/Pages/Contacto";
-import CookiesPolicy from "./src/Pages/CookiesPolicy";
-import PrivacyPolicy from "./src/Pages/PrivacyPolicy";
-import GaleriaPage from "./src/Pages/GaleriaPage";
-import AppReservas from "./src/Pages/AppReservas";
-// import Servicios from "./src/components/servicios/Servicios";
-
 import Layout from "./src/Layout";
+
+// Lazy load route components for code splitting
+const Main = lazy(() => import("./src/Main"));
+const BlogPage = lazy(() => import("./src/Pages/BlogPage"));
+const Contacto = lazy(() => import("./src/Pages/Contacto"));
+const CookiesPolicy = lazy(() => import("./src/Pages/CookiesPolicy"));
+const PrivacyPolicy = lazy(() => import("./src/Pages/PrivacyPolicy"));
+const GaleriaPage = lazy(() => import("./src/Pages/GaleriaPage"));
+const AppReservas = lazy(() => import("./src/Pages/AppReservas"));
+
+// Loading fallback component
+const LoadingFallback = () => (
+  <div style={{
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    minHeight: '100vh',
+    fontSize: '1.2rem',
+    color: '#666'
+  }}>
+    Cargando...
+  </div>
+);
 
 const router = createBrowserRouter([
   {
@@ -19,31 +33,59 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <Main />,
+        element: (
+          <Suspense fallback={<LoadingFallback />}>
+            <Main />
+          </Suspense>
+        ),
       },
       {
         path: "blog",
-        element: <BlogPage />,
+        element: (
+          <Suspense fallback={<LoadingFallback />}>
+            <BlogPage />
+          </Suspense>
+        ),
       },
       {
         path: "contacto",
-        element: <Contacto />
+        element: (
+          <Suspense fallback={<LoadingFallback />}>
+            <Contacto />
+          </Suspense>
+        )
       },
       {
         path: "cookies",
-        element: <CookiesPolicy />
+        element: (
+          <Suspense fallback={<LoadingFallback />}>
+            <CookiesPolicy />
+          </Suspense>
+        )
       },
       {
         path: "privacy",
-        element: <PrivacyPolicy />
+        element: (
+          <Suspense fallback={<LoadingFallback />}>
+            <PrivacyPolicy />
+          </Suspense>
+        )
       },
       {
         path: "proyectos",
-        element: <GaleriaPage />
+        element: (
+          <Suspense fallback={<LoadingFallback />}>
+            <GaleriaPage />
+          </Suspense>
+        )
       },
       {
         path: "reservas",
-        element: <AppReservas />
+        element: (
+          <Suspense fallback={<LoadingFallback />}>
+            <AppReservas />
+          </Suspense>
+        )
       }
     ]
   }

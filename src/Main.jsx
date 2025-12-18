@@ -1,18 +1,19 @@
 // eslint-disable-next-line no-unused-vars
-import React from "react";
+import React, { lazy, Suspense } from "react";
 
-// Componentes del sitio
+// Componentes del sitio - Eager loading (above the fold)
 import Nav from "./components/nav/Nav";
-// import Popup from './components/popup/Popup';
 import Hero from "./components/hero/Hero";
 import Section1 from "./components/section1/Section1";
 import Servicios from "./components/servicios/Servicios";
 import Profesionales from "./components/profesionales/Profesionales";
-import Proyectos from "./components/proyectos/Proyectos";
-import Stats from "./components/stats/Stats";
-import Proveedores from "./components/proveedores/Proveedores";
-import Testimonios from "./components/testimonios/Testimonios";
 import Footer from "./components/footer/Footer";
+
+// Lazy loading para componentes below the fold
+const Proyectos = lazy(() => import("./components/proyectos/Proyectos"));
+const Stats = lazy(() => import("./components/stats/Stats"));
+const Proveedores = lazy(() => import("./components/proveedores/Proveedores"));
+const Testimonios = lazy(() => import("./components/testimonios/Testimonios"));
 
 import CookieConsent from "react-cookie-consent";
 
@@ -35,15 +36,22 @@ const Main = () => {
   return (
     <>
       <Nav />
-      {/* <Popup /> */}
       <Hero />
       <Section1 />
       <Servicios />
       <Profesionales />
-      <Proyectos />
-      <Stats />
-      <Testimonios />
-      <Proveedores />
+      <Suspense fallback={<div style={{ minHeight: '300px' }}></div>}>
+        <Proyectos />
+      </Suspense>
+      <Suspense fallback={<div style={{ minHeight: '300px' }}></div>}>
+        <Stats />
+      </Suspense>
+      <Suspense fallback={<div style={{ minHeight: '300px' }}></div>}>
+        <Testimonios />
+      </Suspense>
+      <Suspense fallback={<div style={{ minHeight: '300px' }}></div>}>
+        <Proveedores />
+      </Suspense>
       <Footer />
       <CookieConsent
         location="bottom"

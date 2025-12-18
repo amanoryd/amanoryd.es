@@ -8,7 +8,7 @@ import Contacto from "./src/Pages/Contacto";
 import CookiesPolicy from "./src/Pages/CookiesPolicy";
 import PrivacyPolicy from "./src/Pages/PrivacyPolicy";
 import GaleriaPage from "./src/Pages/GaleriaPage";
-import Reservas from "./src/Pages/Reservas";
+import AppReservas from "./src/Pages/AppReservas";
 // import Servicios from "./src/components/servicios/Servicios";
 
 const router = createBrowserRouter([
@@ -38,7 +38,7 @@ const router = createBrowserRouter([
   },
   {
     path: "reservas",
-    element: <Reservas />
+    element: <AppReservas />
   }
 ]);
 

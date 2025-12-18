@@ -1,10 +1,13 @@
 import React from "react";
-import SistemaReservas from "../components/SistemaReservas";
+import SistemaReservasConAuth from "../components/SistemaReservasConAuth";
+import { Auth0ProviderSimple } from "./auth/Auth0Provider";
 
 function Reservas() {
   return (
     <div>
-      <SistemaReservas />
+      <Auth0ProviderSimple>
+        <SistemaReservasConAuth />
+      </Auth0ProviderSimple>
     </div>
   );
 }

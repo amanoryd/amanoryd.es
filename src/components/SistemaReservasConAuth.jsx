@@ -6,27 +6,25 @@ import FormularioReserva from './FormularioReserva';
 import CalendarioReservas from './CalendarioReservas';
 import PanelAdmin from './PanelAdmin';
 import MisReservas from './MisReservas';
+import './SistemaReservasConAuth.css';
 
 const SistemaReservas = ({ modoInicial = 'cliente' }) => {
   const [modoVista, setModoVista] = useState(modoInicial);
   const { isAuthenticated, isAdmin, user } = useAuth();
 
   return (
-    <div style={styles.container}>
+    <div className="container">
       {/* Navegación */}
-      <nav style={styles.navegacion}>
-        <div style={styles.logo}>
-          <h1 style={styles.logoTexto}>Amanoryd</h1>
+      <nav className="navegacion">
+        <div className="logo">
+          <img src="./logo_amano_negro.svg" alt="Logo Amanoryd" style={{height: "60px"}}/>
         </div>
         
-        <div style={styles.menu}>
+        <div className="menu">
           {/* Opción: Nueva Reserva (público) */}
           <button
             onClick={() => setModoVista('cliente')}
-            style={{
-              ...styles.botonMenu,
-              ...(modoVista === 'cliente' ? styles.botonMenuActivo : {}),
-            }}
+            className={`botonMenu ${modoVista === 'cliente' ? 'botonMenuActivo' : ''}`}
           >
             📅 Nueva Reserva
           </button>
@@ -37,10 +35,7 @@ const SistemaReservas = ({ modoInicial = 'cliente' }) => {
           {(isAuthenticated || isAdmin) && (
             <button
               onClick={() => setModoVista('calendario')}
-              style={{
-                ...styles.botonMenu,
-                ...(modoVista === 'calendario' ? styles.botonMenuActivo : {}),
-              }}
+              className={`botonMenu ${modoVista === 'calendario' ? 'botonMenuActivo' : ''}`}
             >
               📅 {isAdmin ? 'Ver Todas' : 'Mis Reservas'}
             </button>
@@ -50,25 +45,22 @@ const SistemaReservas = ({ modoInicial = 'cliente' }) => {
           {isAdmin && (
             <button
               onClick={() => setModoVista('admin')}
-              style={{
-                ...styles.botonMenu,
-                ...(modoVista === 'admin' ? styles.botonMenuActivo : {}),
-              }}
+              className={`botonMenu ${modoVista === 'admin' ? 'botonMenuActivo' : ''}`}
             >
               ⚙️ Administrar
             </button>
           )}
 
           {/* Botón de Login/Logout */}
-          <AuthButton style={styles.authButton} />
+          <AuthButton className="authButton" />
         </div>
       </nav>
 
       {/* Contenido principal */}
-      <main style={styles.contenido}>
+      <main className="contenido">
         {/* Nueva Reserva - Público */}
         {modoVista === 'cliente' && (
-          <div style={styles.seccion}>
+          <div className="seccion">
             <FormularioReserva
               onReservaExitosa={() => {
                 // Si está logueado, sugerir ir a "Mis Reservas"
@@ -87,7 +79,7 @@ const SistemaReservas = ({ modoInicial = 'cliente' }) => {
         {/* Mis Reservas - Solo usuarios autenticados */}
         {modoVista === 'mis-reservas' && (
           <ProtectedRoute>
-            <div style={styles.seccion}>
+            <div className="seccion">
               <MisReservas />
             </div>
           </ProtectedRoute>
@@ -95,7 +87,7 @@ const SistemaReservas = ({ modoInicial = 'cliente' }) => {
 
         {/* Calendario - Público (sin opciones de edición) */}
         {modoVista === 'calendario' && (
-          <div style={styles.seccion}>
+          <div className="seccion">
             <CalendarioReservas readOnly={!isAdmin} />
           </div>
         )}
@@ -103,7 +95,7 @@ const SistemaReservas = ({ modoInicial = 'cliente' }) => {
         {/* Panel Admin - Solo administradores */}
         {modoVista === 'admin' && (
           <ProtectedRoute requireAdmin={true}>
-            <div style={styles.seccion}>
+            <div className="seccion">
               <PanelAdmin />
             </div>
           </ProtectedRoute>
@@ -111,96 +103,22 @@ const SistemaReservas = ({ modoInicial = 'cliente' }) => {
       </main>
 
       {/* Footer */}
-      <footer style={styles.footer}>
-        <p style={styles.footerTexto}>
+      <footer className="footer">
+        <p className="footerTexto">
           © 2024 Amanoryd.es - Sistema de Reservas
         </p>
         {isAuthenticated && (
-          <p style={styles.footerTexto}>
+          <p className="footerTexto">
             👤 Conectado como: {user?.name}
             {isAdmin && ' (Administrador)'}
           </p>
         )}
-        <p style={styles.footerTexto}>
+        <p className="footerTexto">
           ¿Necesitas ayuda? Contáctanos en info@amanoryd.es
         </p>
       </footer>
     </div>
   );
-};
-
-const styles = {
-  container: {
-    minHeight: '100vh',
-    backgroundColor: '#f5f5f5',
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  navegacion: {
-    backgroundColor: '#ffffff',
-    boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-    padding: '16px 32px',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: '20px',
-  },
-  logo: {
-    display: 'flex',
-    alignItems: 'center',
-  },
-  logoTexto: {
-    fontSize: '24px',
-    fontWeight: 'bold',
-    color: '#007bff',
-    margin: 0,
-  },
-  menu: {
-    display: 'flex',
-    gap: '12px',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-  },
-  botonMenu: {
-    padding: '10px 20px',
-    fontSize: '16px',
-    fontWeight: '600',
-    border: 'none',
-    backgroundColor: 'transparent',
-    color: '#666',
-    cursor: 'pointer',
-    borderRadius: '4px',
-    transition: 'all 0.3s',
-    whiteSpace: 'nowrap',
-  },
-  botonMenuActivo: {
-    backgroundColor: '#007bff',
-    color: 'white',
-  },
-  authButton: {
-    marginLeft: '10px',
-  },
-  contenido: {
-    flex: 1,
-    padding: '40px 20px',
-    maxWidth: '1400px',
-    width: '100%',
-    margin: '0 auto',
-  },
-  seccion: {
-    animation: 'fadeIn 0.3s ease-in',
-  },
-  footer: {
-    backgroundColor: '#333',
-    color: 'white',
-    padding: '24px',
-    textAlign: 'center',
-  },
-  footerTexto: {
-    margin: '8px 0',
-    fontSize: '14px',
-  },
 };
 
 export default SistemaReservas;

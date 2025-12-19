@@ -1,0 +1,103 @@
+.container {
+  position: relative;
+  min-height: 100vh;
+  background-image: url(../../public/blog_background_0001v3.webp);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  z-index: 0;
+}
+
+.container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(235, 212, 204, 0.95);
+}
+
+.navegacion {
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.menu {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.botonMenu {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  background-color: transparent;
+  color: var(--borgona);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.botonMenu:hover {
+  background-color: var(--borgona-mid-low);
+}
+
+.botonMenuActivo {
+  background-color: var(--main);
+  color: white;
+}
+
+.authButton {
+  margin-left: 10px;
+}
+
+.contenido {
+  flex: 1;
+  padding: 40px 20px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  margin: 20px auto;
+}
+
+.seccion {
+  animation: fadeIn 0.3s ease-in;
+}
+
+.footer {
+  background-color: var(--borgona);
+  color: white;
+  padding: 24px;
+  text-align: center;
+}
+
+.footerTexto {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

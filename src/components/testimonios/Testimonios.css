@@ -78,3 +78,23 @@
     padding-top: 3%;
     font-size: 1em;
 }
+
+/* ========================================
+   MEDIA QUERIES PARA TESTIMONIOS
+   ======================================== */
+
+/* 768px - Tablets Portrait */
+@media screen and (max-width: 768px) {
+  .testimonios-container {
+    padding: 25% 0;
+    margin: 15% 0;
+  }
+}
+
+/* 480px - Móviles */
+@media screen and (max-width: 480px) {
+  .testimonios-container {
+    padding: 25% 0;
+    margin: 15% 0;
+  }
+}

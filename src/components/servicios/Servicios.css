@@ -167,3 +167,14 @@
 .services > div:last-child {
   margin-top: 4rem;
 }
+
+/* ========================================
+   MEDIA QUERIES PARA SERVICIOS
+   ======================================== */
+
+/* 768px - Tablets Portrait */
+@media screen and (max-width: 768px) {
+  .services {
+    padding: 25% 5%;
+  }
+}

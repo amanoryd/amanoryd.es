@@ -15,3 +15,17 @@
   max-width: 280px;
   /* width: 90%; */
 }
+
+/* ========================================
+   MEDIA QUERIES PARA PROVEEDORES
+   ======================================== */
+
+/* 480px - Móviles */
+@media screen and (max-width: 480px) {
+  .proveedores-container {
+    padding: 25% 0;
+  }
+  .proveedores-container h2 {
+    font-size: 2.5em;
+  }
+}

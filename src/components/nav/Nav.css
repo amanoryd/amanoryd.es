@@ -53,3 +53,87 @@ header .navigation .navigation-items a:hover:before{
   width: 100%;
   background: var(--main);
 }
+
+/* ========================================
+   MEDIA QUERIES PARA NAV
+   ======================================== */
+
+/* 1200px - Desktop Mediano */
+@media screen and (max-width: 1200px) {
+  header {
+    padding: 10px 60px;
+  }
+}
+
+/* 1024px - Tablets Landscape */
+@media screen and (max-width: 1024px) {
+  header {
+    padding: 12px 20px;
+  }
+
+  header .navigation {
+    display: none;
+  }
+
+  header .navigation.active {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(1, 1, 1, 0.5);
+  }
+
+  header .navigation .navigation-items a {
+    color: #222;
+    font-size: 1.2em;
+    margin: 20px;
+  }
+
+  header .navigation .navigation-items a:before {
+    background: #222;
+    height: 5px;
+  }
+
+  header .navigation .navigation-items {
+    background: var(--mid-tone);
+    width: 600px;
+    max-width: 600px;
+    margin: 20px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgb(1 1 1 / 20%);
+  }
+
+  .menu-btn {
+    background: url(../../public/menu.png) no-repeat;
+    background-size: 30px;
+    background-position: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 9999;
+  }
+
+  .menu-btn.active {
+    z-index: 9999;
+    background: url(../../public/close.png) no-repeat;
+    background-size: 25px;
+    background-position: center;
+    transition: 0.3s ease;
+  }
+}
+
+/* 768px - Tablets Portrait */
+@media screen and (max-width: 768px) {
+  header a img {
+    width: 150px;
+  }
+}

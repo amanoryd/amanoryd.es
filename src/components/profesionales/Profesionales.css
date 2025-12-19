@@ -128,3 +128,43 @@
 .opacity-hover:hover {
   background-color: rgba(2, 2, 2, 0.7);
 }
+
+/* ========================================
+   MEDIA QUERIES PARA PROFESIONALES
+   ======================================== */
+
+/* 1200px - Desktop Mediano */
+@media screen and (max-width: 1200px) {
+  .profesionales1 p {
+    width: 70%;
+  }
+}
+
+/* 480px - Móviles */
+@media screen and (max-width: 480px) {
+  .profesionales1 {
+    text-align: center;
+    padding: 20% 3%;
+  }
+
+  .profesionales1 h1 {
+    font-size: 2em;
+    letter-spacing: 4px;
+    text-wrap: balance;
+  }
+
+  .profesionales1 p {
+    font-size: 1em;
+    width: 90%;
+    padding: 10% 0;
+  }
+
+  .profesionales1 > a {
+    display: none;
+  }
+
+  #feed-container {
+    width: 100%;
+    margin: 10% 0;
+  }
+}

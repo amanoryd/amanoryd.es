@@ -4,6 +4,11 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import Layout from "./src/Layout";
 
+// Hojas de estilos globales
+import "./src/index.css";
+import "./src/Breakpoints.css";
+import "./src/colorPalette.css";
+
 // Lazy load route components for code splitting
 const Main = lazy(() => import("./src/Main"));
 const BlogPage = lazy(() => import("./src/Pages/BlogPage"));
@@ -11,7 +16,7 @@ const Contacto = lazy(() => import("./src/Pages/Contacto"));
 const CookiesPolicy = lazy(() => import("./src/Pages/CookiesPolicy"));
 const PrivacyPolicy = lazy(() => import("./src/Pages/PrivacyPolicy"));
 const GaleriaPage = lazy(() => import("./src/Pages/GaleriaPage"));
-const AppReservas = lazy(() => import("./src/Pages/AppReservas"));
+const SistemaReservasConAuth = lazy(() => import("./src/components/SistemaReservasConAuth"));
 
 // Loading fallback component
 const LoadingFallback = () => (
@@ -83,7 +88,7 @@ const router = createBrowserRouter([
         path: "reservas",
         element: (
           <Suspense fallback={<LoadingFallback />}>
-            <AppReservas />
+            <SistemaReservasConAuth />
           </Suspense>
         )
       }

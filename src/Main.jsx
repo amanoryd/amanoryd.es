@@ -19,10 +19,7 @@ import CookieConsent from "react-cookie-consent";
 
 import { Link, useNavigate } from "react-router-dom";
 
-// Hojas de estilos
-import "./index.css";
-import "./Breakpoints.css";
-import "./colorPalette.css";
+// Hojas de estilos se cargan globalmente en index.jsx
 
 const Main = () => {
   // eslint-disable-next-line no-unused-vars

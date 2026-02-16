@@ -4,6 +4,19 @@
 [functions]
   node_bundler = "esbuild"
 
+# Redirect trailing slashes to non-trailing slashes for consistency (except root)
+# This prevents duplicate content issues with Google
+[[redirects]]
+  from = "/:path/"
+  to = "/:path"
+  status = 301
+
+# SPA rewrite - catch-all for React Router
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]

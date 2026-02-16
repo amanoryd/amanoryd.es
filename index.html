@@ -74,7 +74,28 @@
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
     as="style" onload="this.onload=null;this.rel='stylesheet'" />
 
-  <link rel="canonical" href="https://amanoryd.es" />
+  <!-- Dynamic canonical URL setup -->
+  <script>
+    (function() {
+      // Get current URL without trailing slash for consistency
+      let canonicalUrl = window.location.href;
+      
+      // Remove trailing slash if it's not the root
+      if (canonicalUrl !== window.location.origin + '/' && canonicalUrl.endsWith('/')) {
+        canonicalUrl = canonicalUrl.slice(0, -1);
+      }
+      
+      // Create canonical link if it doesn't exist
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+      }
+      
+      canonical.href = canonicalUrl;
+    })();
+  </script>
 
 </head>
 

@@ -16,6 +16,8 @@ function Section1() {
             src="./section1-img/mockup/242shots_so.webp"
             alt="Cocina hecha a medida"
             width={"100%"}
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -30,6 +32,8 @@ function Section1() {
             src="./section1-img/mockup/351shots_so.webp"
             alt="Profesionales de las reformas"
             width={"100%"}
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </div>
@@ -40,6 +44,8 @@ function Section1() {
             src="./section1-img/mockup/10shots_so.webp"
             alt="Diseño 3D"
             width={"100%"}
+            loading="lazy"
+            decoding="async"
           />
           <h1>Diseño 3D</h1>
           <p>
@@ -52,6 +58,8 @@ function Section1() {
             src="./section1-img/mockup/801shots_so.webp"
             alt="Visualiza tu proyecto terminado antes de comenzarlo"
             width={"100%"}
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </div>

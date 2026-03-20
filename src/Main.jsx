@@ -1,18 +1,19 @@
 // eslint-disable-next-line no-unused-vars
-import React from "react";
+import React, { Suspense, lazy } from "react";
 
-// Componentes del sitio
+// Componentes críticos (above the fold) - importados directamente
 import Nav from "./components/nav/Nav";
-// import Popup from './components/popup/Popup';
 import Hero from "./components/hero/Hero";
 import Section1 from "./components/section1/Section1";
 import Servicios from "./components/servicios/Servicios";
-import Profesionales from "./components/profesionales/Profesionales";
-import Proyectos from "./components/proyectos/Proyectos";
-import Stats from "./components/stats/Stats";
-import Proveedores from "./components/proveedores/Proveedores";
-import Testimonios from "./components/testimonios/Testimonios";
-import Footer from "./components/footer/Footer";
+
+// Componentes no críticos - lazy loading para mejor rendimiento
+const Profesionales = lazy(() => import("./components/profesionales/Profesionales"));
+const Proyectos = lazy(() => import("./components/proyectos/Proyectos"));
+const Stats = lazy(() => import("./components/stats/Stats"));
+const Proveedores = lazy(() => import("./components/proveedores/Proveedores"));
+const Testimonios = lazy(() => import("./components/testimonios/Testimonios"));
+const Footer = lazy(() => import("./components/footer/Footer"));
 
 import CookieConsent from "react-cookie-consent";
 
@@ -22,6 +23,25 @@ import { Link, useNavigate } from "react-router-dom";
 import "./index.css";
 import "./Breakpoints.css";
 import "./colorPalette.css";
+
+// Componente de fallback para secciones lazy
+const SectionFallback = () => (
+  <div style={{
+    minHeight: '200px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  }}>
+    <div style={{
+      width: '30px',
+      height: '30px',
+      border: '3px solid var(--main, #791010)',
+      borderTopColor: 'transparent',
+      borderRadius: '50%',
+      animation: 'spin 1s linear infinite'
+    }} />
+  </div>
+);
 
 const Main = () => {
   // eslint-disable-next-line no-unused-vars
@@ -35,16 +55,29 @@ const Main = () => {
   return (
     <>
       <Nav />
-      {/* <Popup /> */}
+      {/* Componentes críticos - cargados inmediatamente */}
       <Hero />
       <Section1 />
       <Servicios />
-      <Profesionales />
-      <Proyectos />
-      <Stats />
-      <Testimonios />
-      <Proveedores />
-      <Footer />
+      {/* Componentes no críticos - lazy loading */}
+      <Suspense fallback={<SectionFallback />}>
+        <Profesionales />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <Proyectos />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <Stats />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <Testimonios />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <Proveedores />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <Footer />
+      </Suspense>
       <CookieConsent
         location="bottom"
         buttonText="Aceptar"

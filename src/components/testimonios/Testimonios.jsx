@@ -72,7 +72,7 @@ const Testimonios = () => {
 
         <div className="header-reviews">
           <div className="header-wrapper">
-            <img src="./Google__G__logo.png" alt="Google logo" />
+            <img src="./Google__G__logo.webp" alt="Google logo" loading="lazy" decoding="async" />
             <img
               src="./five_stars_maps.svg"
               alt="4,4"
@@ -89,7 +89,7 @@ const Testimonios = () => {
           {filteredReviews &&
             filteredReviews.map((review) => (
               <div key={review.author_name} id="reviews-content">
-                <img src={review.profile_photo_url} alt={review.author_name} />
+                <img src={review.profile_photo_url} alt={review.author_name} loading="lazy" decoding="async" />
                 <h2 style={{ textAlign: "center" }}>
                   {formatName(review.author_name)}
                 </h2>
@@ -110,7 +110,7 @@ const Testimonios = () => {
                   <g>{renderStarRating(filteredReviews[0].rating)}</g>
                 </svg>
 
-                <p>"{review.text.slice(0, 200)}..."</p>
+                <p>"{review.text?.slice(0, 200) || ''}..."</p>
               </div>
             ))}
         </div>

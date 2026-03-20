@@ -42,7 +42,7 @@ const InfiniteLoopSlider = ({ children, duration, reverse = false }) => {
 
 const Tag = ({ tag }) => (
   <div className="tag">
-    <img src={tag.image} alt={tag.text} />
+    <img src={tag.image} alt={tag.text} loading="lazy" decoding="async" />
   </div>
 );
 

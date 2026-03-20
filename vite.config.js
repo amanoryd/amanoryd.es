@@ -8,12 +8,33 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          ui: ['@fortawesome/react-fontawesome', 'bootstrap', 'react-icons'],
-          animations: ['@gsap/react', 'react-scroll-trigger'] // Agrupamos librerías de animación
+          // Core React - se carga primero
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          // GSAP animations - grande pero necesario para Hero
+          'gsap': ['gsap', '@gsap/react'],
+          // Photoswipe - solo se carga en páginas de galería
+          'photoswipe': ['photoswipe'],
+          // Icon libraries - solo cuando se necesitan
+          'icons': ['react-icons', '@fortawesome/react-fontawesome', '@fortawesome/free-brands-svg-icons'],
+          // Otros vendors
+          'utils': ['react-scroll-trigger', 'react-countup', 'react-device-detect']
         }
       }
     },
-    chunkSizeWarningLimit: 1000, // Aumentamos el límite de aviso para no molestar con chunks de vendor razonables
+    // Optimizaciones de compresión
+    chunkSizeWarningLimit: 600,
+    // Generar source maps solo en desarrollo
+    sourcemap: false,
+    // Minificar CSS
+    cssMinify: true,
+    // Minificar JS
+    minify: 'esbuild',
+    // Target moderno para mejor compresión
+    target: 'esnext'
+  },
+  // Optimización de dependencias
+  optimizeDeps: {
+    include: ['react', 'react-dom', 'react-router-dom'],
+    exclude: ['photoswipe'] // Lazy loaded
   }
 });

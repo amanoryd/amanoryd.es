@@ -2,13 +2,34 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
+// Lazy loading de páginas para mejorar el rendimiento inicial
 import Main from "./src/Main";
-import BlogPage from "./src/Pages/BlogPage";
-import Contacto from "./src/Pages/Contacto";
-import CookiesPolicy from "./src/Pages/CookiesPolicy";
-import PrivacyPolicy from "./src/Pages/PrivacyPolicy";
-import GaleriaPage from "./src/Pages/GaleriaPage";
-// import Servicios from "./src/components/servicios/Servicios";
+const BlogPage = React.lazy(() => import("./src/Pages/BlogPage"));
+const Contacto = React.lazy(() => import("./src/Pages/Contacto"));
+const CookiesPolicy = React.lazy(() => import("./src/Pages/CookiesPolicy"));
+const PrivacyPolicy = React.lazy(() => import("./src/Pages/PrivacyPolicy"));
+const GaleriaPage = React.lazy(() => import("./src/Pages/GaleriaPage"));
+
+// Componente de carga Suspense
+const PageLoader = () => (
+  <div style={{
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    minHeight: '100vh',
+    background: 'var(--color-uno, white)'
+  }}>
+    <div style={{
+      width: '40px',
+      height: '40px',
+      border: '3px solid var(--main, #791010)',
+      borderTopColor: 'transparent',
+      borderRadius: '50%',
+      animation: 'spin 1s linear infinite'
+    }} />
+    <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+  </div>
+);
 
 const router = createBrowserRouter([
   {
@@ -17,23 +38,43 @@ const router = createBrowserRouter([
   },
 	{
     path: "blog",
-    element: <BlogPage />,
+    element: (
+      <React.Suspense fallback={<PageLoader />}>
+        <BlogPage />
+      </React.Suspense>
+    ),
   },
   {
     path: "contacto",
-    element: <Contacto />
+    element: (
+      <React.Suspense fallback={<PageLoader />}>
+        <Contacto />
+      </React.Suspense>
+    )
   },
   {
     path: "cookies",
-    element: <CookiesPolicy />
+    element: (
+      <React.Suspense fallback={<PageLoader />}>
+        <CookiesPolicy />
+      </React.Suspense>
+    )
   },
   {
     path: "privacy",
-    element: <PrivacyPolicy />
+    element: (
+      <React.Suspense fallback={<PageLoader />}>
+        <PrivacyPolicy />
+      </React.Suspense>
+    )
   },
   {
     path: "proyectos",
-    element: <GaleriaPage />
+    element: (
+      <React.Suspense fallback={<PageLoader />}>
+        <GaleriaPage />
+      </React.Suspense>
+    )
   }
 ]);
 

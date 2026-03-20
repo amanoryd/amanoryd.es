@@ -2,6 +2,27 @@
 <html lang="es">
 
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Preconnect críticos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+
+  <!-- Preload de fuentes críticas -->
+  <link rel="preload"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+  </noscript>
+
+  <!-- Google consent mode -->
   <script>
     // Define dataLayer and the gtag function.
     window.dataLayer = window.dataLayer || [];
@@ -10,14 +31,13 @@
     }
 
     // Set default consent to 'denied' as a placeholder
-    // Determine actual values based on your own requirements
     gtag("consent", "default", {
       ad_storage: "denied",
       wait_for_update: 15000,
     });
   </script>
 
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) - cargado con defer para no bloquear -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q4MH4CGBT5"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -25,13 +45,8 @@
       dataLayer.push(arguments);
     }
     gtag("js", new Date());
-
     gtag("config", "G-Q4MH4CGBT5");
   </script>
-
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="./public/logo.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Google Tag Manager -->
   <script defer>
@@ -68,31 +83,22 @@
   <meta name="locality" content="Comunidad de Madrid, Madrid, España" />
   <!-- FIN DE META ETIQUETAS SEO -->
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload"
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
-    as="style" onload="this.onload=null;this.rel='stylesheet'" />
-
   <!-- Dynamic canonical URL setup -->
   <script>
     (function() {
-      // Get current URL without trailing slash for consistency
       let canonicalUrl = window.location.href;
-      
-      // Remove trailing slash if it's not the root
+
       if (canonicalUrl !== window.location.origin + '/' && canonicalUrl.endsWith('/')) {
         canonicalUrl = canonicalUrl.slice(0, -1);
       }
-      
-      // Create canonical link if it doesn't exist
+
       let canonical = document.querySelector('link[rel="canonical"]');
       if (!canonical) {
         canonical = document.createElement('link');
         canonical.rel = 'canonical';
         document.head.appendChild(canonical);
       }
-      
+
       canonical.href = canonicalUrl;
     })();
   </script>

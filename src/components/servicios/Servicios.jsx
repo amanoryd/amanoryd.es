@@ -57,7 +57,7 @@ const Servicios = () => {
         {servData.map((servicio, index) => (
           <div key={index} className="services-card">
             <div className="services-image">
-              <img src={servicio.img} alt={servicio.title} />
+              <img src={servicio.img} alt={servicio.title} loading="lazy" decoding="async" />
             </div>
             <h2>{servicio.title}</h2>
             <ul>

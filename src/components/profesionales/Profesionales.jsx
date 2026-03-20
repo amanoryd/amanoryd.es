@@ -32,7 +32,7 @@ function Profesionales() {
       {/* HE DIVIDIDO EN TRES PARTES DIFERENTES LA CARGA DE LA API POR MOTIVOS DE MEJORAS VISUALES */}
 
       <div id="feed-container">
-        
+
         {/* PRIMER ROW */}
         <div id="main-gallery">
           {jsonFormat &&
@@ -40,13 +40,13 @@ function Profesionales() {
               <div key={post.id} id="feed-content" className="overflow">
                 {post.media_url.includes(".mp4") ? (
                   // Si la URL del medio contiene ".mp4", usa un elemento de video
-                  <video controls playsInline muted loop style={{aspectRatio: "1"}}>
+                  <video controls playsInline muted loop preload="none" style={{aspectRatio: "1"}}>
                     <source src={post.media_url} type="video/mp4" />
                     Tu navegador no admite el elemento de video.
                   </video>
                 ) : (
                   // Si no, usa un elemento de imagen
-                  <img src={post.media_url} alt="Post"/>
+                  <img src={post.media_url} alt="Post" loading="lazy" decoding="async" />
                 )}
                 <div className="opacity-hover">
                   <a
@@ -56,7 +56,7 @@ function Profesionales() {
                     className="caption"
                     aria-label="Ver publicación completa en Instagram"
                   >
-                    <p>{post.caption.slice(0, 100)}...</p>
+                    <p>{post.caption?.slice(0, 100) || ''}...</p>
                   </a>
                 </div>
               </div>
@@ -70,13 +70,13 @@ function Profesionales() {
               <div key={post.id} id="feed-content" className="overflow">
                 {post.media_url.includes(".mp4") ? (
                   // Si la URL del medio contiene ".mp4", usa un elemento de video
-                  <video controls playsInline muted loop style={{aspectRatio: "1"}}>
+                  <video controls playsInline muted loop preload="none" style={{aspectRatio: "1"}}>
                     <source src={post.media_url} type="video/mp4" />
                     Tu navegador no admite el elemento de video.
                   </video>
                 ) : (
                   // Si no, usa un elemento de imagen
-                  <img src={post.media_url} alt="Post" />
+                  <img src={post.media_url} alt="Post" loading="lazy" decoding="async" />
                 )}
                 <div className="opacity-hover">
                   <a
@@ -86,7 +86,7 @@ function Profesionales() {
                     className="caption"
                     aria-label="Ver publicación completa en Instagram"
                   >
-                    <p>{post.caption.slice(0, 100)}...</p>
+                    <p>{post.caption?.slice(0, 100) || ''}...</p>
                   </a>
                 </div>
               </div>
@@ -100,13 +100,13 @@ function Profesionales() {
               <div key={post.id} id="feed-content" className="overflow">
                 {post.media_url.includes(".mp4") ? (
                   // Si la URL del medio contiene ".mp4", usa un elemento de video
-                  <video controls playsInline muted loop style={{aspectRatio: "1"}}>
+                  <video controls playsInline muted loop preload="none" style={{aspectRatio: "1"}}>
                     <source src={post.media_url} type="video/mp4" />
                     Tu navegador no admite el elemento de video.
                   </video>
                 ) : (
                   // Si no, usa un elemento de imagen
-                  <img src={post.media_url} alt="Post" />
+                  <img src={post.media_url} alt="Post" loading="lazy" decoding="async" />
                 )}
                 <div className="opacity-hover">
                   <a
@@ -116,7 +116,7 @@ function Profesionales() {
                     className="caption"
                     aria-label="Ver publicación completa en Instagram"
                   >
-                    <p>{post.caption.slice(0, 100)}...</p>
+                    <p>{post.caption?.slice(0, 100) || ''}...</p>
                   </a>
                 </div>
               </div>

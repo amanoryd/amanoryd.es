@@ -30,9 +30,12 @@
       dataLayer.push(arguments);
     }
 
-    // Set default consent to 'denied' as a placeholder
+    // Set default consent to 'denied' until user accepts
     gtag("consent", "default", {
       ad_storage: "denied",
+      analytics_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
       wait_for_update: 15000,
     });
   </script>

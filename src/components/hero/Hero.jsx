@@ -8,6 +8,7 @@ import {
   faTiktok,
 } from "@fortawesome/free-brands-svg-icons";
 import { isMobile } from "react-device-detect";
+import { logSocialClick } from "../../utils/analytics";
 
 // ==================== CONSTANTS ====================
 const TOTAL_SLIDES = 5;
@@ -49,16 +50,19 @@ const SOCIAL_MEDIA_LINKS = [
     href: "https://www.facebook.com/amanoreformasydecoracion/?locale=es_ES",
     icon: faFacebookF,
     label: "Ir a Facebook de Amano Reformas y Decoración",
+    network: "Facebook",
   },
   {
     href: "https://www.instagram.com/amano_reformas/",
     icon: faInstagram,
     label: "Ir a Instagram de Amano Reformas y Decoración",
+    network: "Instagram",
   },
   {
     href: "https://www.tiktok.com/@amano.reformas",
     icon: faTiktok,
     label: "Ir a TikTok de Amano Reformas y Decoración",
+    network: "TikTok",
   },
 ];
 
@@ -174,6 +178,7 @@ const SocialMediaIcons = () => (
         aria-label={link.label}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => logSocialClick(link.network, "hero")}
       >
         <FontAwesomeIcon icon={link.icon} />
       </a>

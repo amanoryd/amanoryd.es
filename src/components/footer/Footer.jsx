@@ -8,6 +8,7 @@ import {
   faTiktok,
 } from "@fortawesome/free-brands-svg-icons";
 import { BiColor } from "react-icons/bi";
+import { logContactClick, logSocialClick } from "../../utils/analytics";
 
 function Footer() {
   const history = useNavigate();
@@ -43,15 +44,22 @@ function Footer() {
             <a
               href="https://www.facebook.com/amanoreformasydecoracion/?locale=es_ES"
               target="_blank"
+              onClick={() => logSocialClick("Facebook", "footer")}
             >
               <FontAwesomeIcon icon={faFacebookF} />
-              {/* Facebook */}
             </a>
-            <a href="https://www.instagram.com/amano_reformas/" target="_blank">
+            <a
+              href="https://www.instagram.com/amano_reformas/"
+              target="_blank"
+              onClick={() => logSocialClick("Instagram", "footer")}
+            >
               <FontAwesomeIcon icon={faInstagram} />
-              {/* Instagram */}
             </a>
-            <a href="https://www.tiktok.com/@amano.reformas" target="_blank">
+            <a
+              href="https://www.tiktok.com/@amano.reformas"
+              target="_blank"
+              onClick={() => logSocialClick("TikTok", "footer")}
+            >
               <FontAwesomeIcon icon={faTiktok} />
             </a>
           </span>
@@ -64,6 +72,7 @@ function Footer() {
             <a
               href="tel:+34917857716"
               style={{ textDecoration: "none", color: "white" }}
+              onClick={() => logContactClick("Teléfono", "footer")}
             >
               +34 917 85 77 16
             </a>
@@ -71,6 +80,7 @@ function Footer() {
             <a
               href="tel:+34603030316"
               style={{ textDecoration: "none", color: "white" }}
+              onClick={() => logContactClick("Teléfono", "footer")}
             >
               +34 603 03 03 16
             </a>

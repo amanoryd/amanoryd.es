@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { usePageView } from "./src/utils/usePageView";
 
 // Lazy loading de páginas para mejorar el rendimiento inicial
 import Main from "./src/Main";
@@ -31,51 +32,63 @@ const PageLoader = () => (
   </div>
 );
 
+// Layout raíz: trackea page_view en cada cambio de ruta
+// Nota: debe estar dentro del RouterProvider para usar useLocation
+const PageTracker = () => {
+  usePageView();
+  return <Outlet />;
+};
+
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Main />,
+    element: <PageTracker />,
+    children: [
+      {
+        path: "/",
+        element: <Main />,
+      },
+      {
+        path: "blog",
+        element: (
+          <React.Suspense fallback={<PageLoader />}>
+            <BlogPage />
+          </React.Suspense>
+        ),
+      },
+      {
+        path: "contacto",
+        element: (
+          <React.Suspense fallback={<PageLoader />}>
+            <Contacto />
+          </React.Suspense>
+        ),
+      },
+      {
+        path: "cookies",
+        element: (
+          <React.Suspense fallback={<PageLoader />}>
+            <CookiesPolicy />
+          </React.Suspense>
+        ),
+      },
+      {
+        path: "privacy",
+        element: (
+          <React.Suspense fallback={<PageLoader />}>
+            <PrivacyPolicy />
+          </React.Suspense>
+        ),
+      },
+      {
+        path: "proyectos",
+        element: (
+          <React.Suspense fallback={<PageLoader />}>
+            <GaleriaPage />
+          </React.Suspense>
+        ),
+      },
+    ],
   },
-	{
-    path: "blog",
-    element: (
-      <React.Suspense fallback={<PageLoader />}>
-        <BlogPage />
-      </React.Suspense>
-    ),
-  },
-  {
-    path: "contacto",
-    element: (
-      <React.Suspense fallback={<PageLoader />}>
-        <Contacto />
-      </React.Suspense>
-    )
-  },
-  {
-    path: "cookies",
-    element: (
-      <React.Suspense fallback={<PageLoader />}>
-        <CookiesPolicy />
-      </React.Suspense>
-    )
-  },
-  {
-    path: "privacy",
-    element: (
-      <React.Suspense fallback={<PageLoader />}>
-        <PrivacyPolicy />
-      </React.Suspense>
-    )
-  },
-  {
-    path: "proyectos",
-    element: (
-      <React.Suspense fallback={<PageLoader />}>
-        <GaleriaPage />
-      </React.Suspense>
-    )
-  }
 ]);
 
 ReactDOM.createRoot(document.getElementById("root")).render(

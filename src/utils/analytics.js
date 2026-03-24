@@ -11,22 +11,13 @@ export const logEvent = (eventName, eventParams = {}) => {
 // Evento específico para envío de formulario exitoso
 export const logFormSubmit = () => {
   if (typeof window !== 'undefined' && window.gtag) {
-    // Enviar el evento con el formato correcto de GA4
     window.gtag('event', 'form_submit', {
       event_category: 'engagement',
       event_label: 'contact_form',
       form_name: 'Formulario de contacto',
       value: 1
     });
-    
-    // También enviar como conversión personalizada
-    window.gtag('event', 'contact_form_submission', {
-      event_category: 'Formulario',
-      event_label: 'Formulario de contacto completado',
-      value: 1
-    });
-    
-    console.log('✅ Eventos de formulario enviados a GA');
+    console.log('✅ Evento form_submit enviado a GA');
   } else {
     console.warn('⚠️ gtag no disponible para form_submit');
   }

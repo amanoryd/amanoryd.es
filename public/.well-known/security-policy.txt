@@ -1,0 +1,92 @@
+=============================================================
+POLÍTICA DE DIVULGACIÓN COORDINADA / COORDINATED DISCLOSURE POLICY
+amanoryd.es
+=============================================================
+
+---[ ESPAÑOL ]---
+
+POLÍTICA DE DIVULGACIÓN RESPONSABLE
+Última actualización: 21 de abril de 2025
+
+Agradecemos a la comunidad de investigadores de seguridad su colaboración
+para mantener amanoryd.es seguro. Esta política describe cómo reportar
+vulnerabilidades y qué pueden esperar quienes lo hagan.
+
+CÓMO REPORTAR UNA VULNERABILIDAD
+---------------------------------
+Envía tu reporte a: daniel@danidev.eu
+Si lo deseas, puedes cifrar tu mensaje con nuestra clave PGP:
+  https://amanoryd.es/pgp-key.txt
+
+Por favor, incluye en tu reporte:
+  - Descripción detallada de la vulnerabilidad
+  - Pasos para reproducirla
+  - Impacto potencial
+  - Capturas de pantalla o pruebas de concepto (si aplica)
+
+NUESTROS COMPROMISOS
+---------------------
+  - Responderemos a tu reporte en un plazo máximo de 5 días laborables.
+  - Te mantendremos informado del estado de la investigación.
+  - Trabajaremos contigo para entender y resolver el problema.
+  - No emprenderemos acciones legales contra investigadores que actúen
+    de buena fe y respeten esta política.
+
+LO QUE ESPERAMOS DE TI
+------------------------
+  - No accedas, modifiques ni elimines datos de otros usuarios.
+  - No realices ataques de denegación de servicio (DoS/DDoS).
+  - No divulgues la vulnerabilidad públicamente hasta que hayamos
+    publicado una corrección o acordado una fecha de divulgación.
+  - Actúa siempre de buena fe y con el mínimo impacto posible.
+
+RECONOCIMIENTO PÚBLICO (HALL OF FAME)
+---------------------------------------
+Como agradecimiento, los investigadores que reporten vulnerabilidades
+válidas serán reconocidos públicamente en nuestro Hall of Fame, salvo
+que prefieran permanecer en el anonimato.
+
+---[ ENGLISH ]---
+
+COORDINATED DISCLOSURE POLICY
+Last updated: April 21, 2025
+
+We appreciate the security research community's help in keeping
+amanoryd.es safe. This policy describes how to report vulnerabilities
+and what reporters can expect from us.
+
+HOW TO REPORT A VULNERABILITY
+-------------------------------
+Send your report to: daniel@danidev.eu
+You may encrypt your message using our PGP key:
+  https://amanoryd.es/pgp-key.txt
+
+Please include in your report:
+  - A detailed description of the vulnerability
+  - Steps to reproduce it
+  - Potential impact
+  - Screenshots or proof of concept (if applicable)
+
+OUR COMMITMENTS
+----------------
+  - We will acknowledge your report within 5 business days.
+  - We will keep you informed of the investigation's progress.
+  - We will work with you to understand and resolve the issue.
+  - We will not pursue legal action against researchers who act
+    in good faith and follow this policy.
+
+WHAT WE EXPECT FROM YOU
+-------------------------
+  - Do not access, modify, or delete other users' data.
+  - Do not conduct denial-of-service attacks (DoS/DDoS).
+  - Do not publicly disclose the vulnerability until we have
+    published a fix or agreed on a disclosure date.
+  - Always act in good faith and with minimal impact.
+
+PUBLIC RECOGNITION (HALL OF FAME)
+-----------------------------------
+As a token of appreciation, researchers who report valid vulnerabilities
+will be publicly recognized in our Hall of Fame, unless they prefer
+to remain anonymous.
+
+=============================================================

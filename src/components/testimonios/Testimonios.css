@@ -78,3 +78,17 @@
     padding-top: 3%;
     font-size: 1em;
 }
+
+@media screen and (max-width: 768px) {
+  .testimonios-container {
+    padding: 25% 0;
+    margin: 15% 0;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .testimonios-container {
+    padding: 25% 0;
+    margin: 15% 0;
+  }
+}

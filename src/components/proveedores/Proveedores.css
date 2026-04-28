@@ -2,6 +2,7 @@
   width: 100%;
   padding: 5% 0;
   padding-bottom: 15%;
+  margin: 10% 0;
 }
 
 .proveedores-container h2 {
@@ -14,4 +15,13 @@
 .proveedores-container img {
   max-width: 280px;
   /* width: 90%; */
+}
+
+@media screen and (max-width: 480px) {
+  .proveedores-container {
+    padding: 25% 0;
+  }
+  .proveedores-container h2 {
+    font-size: 2.5em;
+  }
 }

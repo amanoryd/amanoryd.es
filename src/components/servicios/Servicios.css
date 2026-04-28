@@ -167,3 +167,9 @@
 .services > div:last-child {
   margin-top: 4rem;
 }
+
+@media screen and (max-width: 768px) {
+  .services {
+    padding: 25% 5%;
+  }
+}

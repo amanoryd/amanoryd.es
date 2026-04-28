@@ -164,3 +164,29 @@
     left: calc(100% + 20px);
   }
 }
+
+@media screen and (max-width: 1024px) {
+  .blog-wrap-bottom .blog-list h2 {
+    font-size: 1rem;
+  }
+
+  .blog-wrap-bottom .blog-list p {
+    font-size: .9rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .blog-wrap-bottom #blog-article p {
+    font-size: 1.1rem;
+  }
+
+  .blog-wrap-bottom #blog-article ol li {
+    font-size: 1.1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .blog-wrap-top {
+    padding: 5%;
+  }
+}

@@ -138,6 +138,9 @@ function Footer() {
         <Link to="/privacy" onClick={handleLinkClick}>
           Política de Privacidad
         </Link>
+        <Link to="/terms" onClick={handleLinkClick}>
+          Términos y condiciones
+        </Link>
         <p style={{ fontSize: "0.85em", opacity: 0.7, marginTop: "0.5rem" }}>
           Diseñado y desarrollado por{" "}
           <a

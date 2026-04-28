@@ -9,6 +9,7 @@ const BlogPage = React.lazy(() => import("./src/Pages/BlogPage"));
 const Contacto = React.lazy(() => import("./src/Pages/Contacto"));
 const CookiesPolicy = React.lazy(() => import("./src/Pages/CookiesPolicy"));
 const PrivacyPolicy = React.lazy(() => import("./src/Pages/PrivacyPolicy"));
+const Terms = React.lazy(() => import("./src/Pages/Terms"));
 const GaleriaPage = React.lazy(() => import("./src/Pages/GaleriaPage"));
 
 // Componente de carga Suspense
@@ -76,6 +77,14 @@ const router = createBrowserRouter([
         element: (
           <React.Suspense fallback={<PageLoader />}>
             <PrivacyPolicy />
+          </React.Suspense>
+        ),
+      },
+      {
+        path: "terms",
+        element: (
+          <React.Suspense fallback={<PageLoader />}>
+            <Terms />
           </React.Suspense>
         ),
       },

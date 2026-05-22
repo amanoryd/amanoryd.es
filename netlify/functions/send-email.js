@@ -192,7 +192,7 @@ exports.handler = async (event) => {
               <p>Responderemos tu consulta en un plazo máximo de 24-48 horas laborables.</p>
 
               <div style="text-align: center;">
-                <a href="tel:+34917857716" class="button">📞 Llámanos: +34 917 85 77 16</a>
+                <a href="tel:+34603030316" class="button">📞 Llámanos: +34 603 03 03 16</a>
               </div>
             </div>
             <div class="footer">

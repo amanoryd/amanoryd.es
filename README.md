@@ -2,7 +2,7 @@
 
 >[!INFO]
 >
->React working in Vite (5.0.12) with HMR and some ESLint rules.
+>React working in Vite (6.4.2) with HMR and some ESLint rules.
 
 
 Tecnologías utlizadas en este proyecto:
@@ -14,7 +14,7 @@ Tecnologías utlizadas en este proyecto:
 ![image](https://img.shields.io/badge/blender-%23F5792A.svg?style=for-the-badge&logo=blender&logoColor=white)
 ![image](https://img.shields.io/badge/Font_Awesome-339AF0?style=for-the-badge&logo=fontawesome&logoColor=white)
 ![image](https://img.shields.io/badge/Node%20js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![image](https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white)
+![image](https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white)
 ![image](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![image](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
 ![image](https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E)
@@ -41,35 +41,53 @@ Tecnologías utlizadas en este proyecto:
 3. `./src/Pages` contiene el enrutado para las diferentes páginas.
 
 En la carpeta "./src/components/" se encuentran los componentes principales del sitio web *amanoryd.es*
-y la carpeta "./src/Pages" contiene las diferentes páginas enrutadas a traves de React-router-dom v6.22.0
+y la carpeta "./src/Pages" contiene las diferentes páginas enrutadas a traves de React-router-dom v6.24.0
 
 
 ## Dependencias
 #### Íconos
-* fortawesome/fontawesome-free: 6.4.2
-* fortawesome/free-brands-svg-icons: 6.4.2
-* fortawesome/react-fontawesome: 0.2.0
-* react-icons: 5.0.1
+* fortawesome/fontawesome-free: ^6.5.2
+* fortawesome/free-brands-svg-icons: ^6.5.2
+* fortawesome/react-fontawesome: ^0.2.2
+* react-icons: ^5.2.1
 
 #### Galería de Imágenes
-* photoswipe: 5.4.3
+* photoswipe: ^5.4.4
 
 #### Consentimiento de uso de Cookies
-* react-cookie-consent: 9.0.0
+* react-cookie-consent: ^10.0.1
 
 #### Contador y disparador del scroll, utilizado en el componente `<Stats />`
-* react-countup: 6.5.0
-* react-scroll-trigger: 0.6.14
+* react-countup: ^6.5.3
+* react-scroll-trigger: ^0.6.14
 
 #### Detección de tamaño de pantalla y orientación
-* react-device-detect: 2.2.3
+* react-device-detect: ^2.2.3
 
 #### Enrutamiento para el uso de diferentes páginas
-* react-router-dom: 6.22.0
+* react-router-dom: ^6.24.0
 
 
 ## Entorno de Desarrollo
-Ejecutar `npm run dev`
+
+> [!NOTE]
+>
+> Este proyecto utiliza **pnpm** como gestor de paquetes por motivos de seguridad. pnpm ofrece aislamiento estricto de dependencias y control de scripts de build.
+
+#### Instalación de dependencias
+```bash
+pnpm install
+```
+
+#### Servidor de desarrollo
+```bash
+pnpm dev
+```
+
+#### Build de producción
+```bash
+pnpm build
+```
 
 
 ## Uso de Componentes

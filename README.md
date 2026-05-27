@@ -134,7 +134,7 @@ El sitio web cuenta con un sistema automatizado de envío de correos electrónic
 
 **Netlify Functions:** Se utiliza una serverless function alojada en Netlify para manejar el envío de correos electrónicos de manera segura y escalable.
 
-**Archivo principal:** `./netlify/functions/send-email.js` contiene toda la lógica de envío de correos utilizando Nodemailer.
+**Archivo principal:** `./netlify/functions/send-email.js` contiene la lógica de validación, sanitización estricta (mitigación de inyecciones CRLF en cabeceras) y envío de correos utilizando Nodemailer.
 
 **Variables de entorno:** Los parámetros de configuración del correo electrónico (credenciales SMTP, clave de aplicación, etc.) están almacenados de forma segura en las variables de entorno de Netlify.
 

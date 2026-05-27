@@ -111,22 +111,20 @@ El uso de `Link` en el `Footer` lleva asociado una función para ejecutar un des
 
 
 ## Recursos Externos
-Se utiliza la API de Google Maps e Instagram para obtener data actualizada en formato JSON de los respectivos servicios.
->Reseñas de Google Maps
->
->Posts de Instagram
+Se utilizan APIs externas para obtener información actualizada en tiempo real (Reseñas de Google Maps e Instagram).
 
-La llamada a las API se hacen a traves de la importación del archivo `useFetch.js` creado especificamente para esta función, independientemente del proveedor API y de la clave API.
-- Por ejemplo, para hacer la llamada de datos de la API de Google Maps (Reviews) se pasan como parámetro la URL completa del servicio `https://proxy-server-a72q3zhwqq-no.a.run.app/` y el **ID** establecido por Google Maps para negocios, "Amano, Reformas y Decoración" `placeId=ChIJ672_FNElQg0RgJGNkyozTQY`.
-- Esta URL compuesta, se pasa como parámetro a `useFetch.js` y este ejecuta el async await para capturar la data actualizada de la API.
+### Reseñas de Google Maps
+- La llamada se realiza a través de la importación de `useFetch.js` enviando como parámetro la URL del servidor proxy-backend alojado en **Google Cloud**: `https://proxy-server-a72q3zhwqq-no.a.run.app/` y el ID del negocio (`placeId=ChIJ672_FNElQg0RgJGNkyozTQY`).
+- >[!IMPORTANT]
+  > El servidor `https://proxy-server-a72q3zhwqq-no.a.run.app/` es un proxy-backend en Google Cloud que permite el uso de CORS y restringe las peticiones únicamente desde el origen **https://amanoryd.es** (usando Express, CORS y Axios). Este servidor es administrado por [@oliverosd81](https://github.com/oliverosd81).
+
+### Feed de Instagram (Proxy Seguro)
+- Con el fin de evitar exponer el token de acceso de Instagram al navegador de los usuarios (vulnerabilidad SEC-01 mitigada), el feed de Instagram se consulta a través de una Netlify Function dedicada ubicada en `./netlify/functions/instagram.js`.
+- El frontend realiza una petición interna a `/.netlify/functions/instagram?limit=9` sin enviar ninguna credencial.
+- La Netlify Function consulta la API oficial de Instagram del lado del servidor de forma segura mediante la variable de entorno `INSTAGRAM_TOKEN` y cuenta con un sistema de caché de 10 minutos (`Cache-Control: public, max-age=600`) para reducir la carga hacia la API de Instagram.
 
 >[!IMPORTANT]
->
->`https://proxy-server-a72q3zhwqq-no.a.run.app/` es un servidor de proxy-backend alojado en **Google Cloud** utilizado para permitir el uso de CORS en la web de amanoryd.es | lenguaje y tecnología utilizada: `express`, `cors` y `axios`. Este proxy sólo permite el cors-origin desde la web **https://amanoryd.es**, si se intenta ejecutar esta secuencia de comandos desde el modo desarrollador, LOCAL u otro origen web, el mismo bloqueará dicha petición. Este servidor es administrado por [@oliverosd81](https://github.com/oliverosd81).
-
->[!IMPORTANT]
->
->Las claves API de estos servicios estan almacenadas como variables de entorno en `NETLIFY` y `Google Cloud`.
+>Las claves y tokens de API de estos servicios están almacenados de forma segura como variables de entorno en **Netlify** y **Google Cloud** y no se exponen al cliente final.
 
 ## Sistema de Notificaciones por Email
 

@@ -19,9 +19,13 @@ function validateEmail(email) {
   return re.test(email);
 }
 
-function sanitizeInput(input, maxLength) {
+function sanitizeInput(input, maxLength, removeNewlines = false) {
   if (typeof input !== 'string') return '';
-  return input.trim().slice(0, maxLength);
+  let sanitized = input.trim().slice(0, maxLength);
+  if (removeNewlines) {
+    sanitized = sanitized.replace(/[\r\n]/g, '');
+  }
+  return sanitized;
 }
 
 function validateInput(data) {
@@ -31,10 +35,10 @@ function validateInput(data) {
     return { valid: false, error: 'Todos los campos son obligatorios' };
   }
 
-  const sanitizedName = sanitizeInput(name, MAX_NAME_LENGTH);
-  const sanitizedEmail = sanitizeInput(email, MAX_EMAIL_LENGTH);
-  const sanitizedPhone = sanitizeInput(phone, MAX_PHONE_LENGTH);
-  const sanitizedMessage = sanitizeInput(message, MAX_MESSAGE_LENGTH);
+  const sanitizedName = sanitizeInput(name, MAX_NAME_LENGTH, true);
+  const sanitizedEmail = sanitizeInput(email, MAX_EMAIL_LENGTH, true);
+  const sanitizedPhone = sanitizeInput(phone, MAX_PHONE_LENGTH, true);
+  const sanitizedMessage = sanitizeInput(message, MAX_MESSAGE_LENGTH, false);
 
   if (!sanitizedName) {
     return { valid: false, error: 'El nombre es obligatorio' };
@@ -192,7 +196,7 @@ exports.handler = async (event) => {
               <p>Responderemos tu consulta en un plazo máximo de 24-48 horas laborables.</p>
 
               <div style="text-align: center;">
-                <a href="tel:+34917857716" class="button">📞 Llámanos: +34 917 85 77 16</a>
+                <a href="tel:+34603030316" class="button">📞 Llámanos: +34 603 03 03 16</a>
               </div>
             </div>
             <div class="footer">
@@ -213,7 +217,7 @@ exports.handler = async (event) => {
       from: '"Formulario Web" <amanoryd@amanoryd.es>',
       to: 'amanoryd@amanoryd.es',
       replyTo: email,
-      subject: '🔔 Nuevo mensaje de contacto de ' + safeName,
+      subject: '🔔 Nuevo mensaje de contacto de ' + name,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px;">

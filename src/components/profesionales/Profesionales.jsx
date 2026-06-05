@@ -3,13 +3,8 @@ import { useFetch } from "../../useFetch";
 import "./Profesionales.css";
 
 function Profesionales() {
-  // Constantes para manejo de la llamada a la URL del API de Instagram, con su respectivo token (llave almacenada en "Variables de Entorno" del servidor)
-  const apiToken = import.meta.env.VITE_REACT_APP_API_INSTAGRAM_TOKEN;
-
-  // ESTOY LIMITANDO LA CARGA DE CONTENIDO EN EL JSON A LOS ULTIMOS 9 POST DE INSTAGRAM DIRECTAMENTE EN LA LLAMADA A LA URL "limit=9"
-  const instagramUrl = useFetch(
-    `https://graph.instagram.com/me/media?fields=thumbnail_url,media_url,caption,permalink&limit=9&access_token=${apiToken}`
-  );
+  // Llamar al proxy seguro de la API de Instagram en Netlify
+  const instagramUrl = useFetch('/.netlify/functions/instagram?limit=9');
 
   // Constante para optimizar el uso de los datos dentro del JSX.
   const jsonFormat = instagramUrl.data;

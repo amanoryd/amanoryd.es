@@ -44,6 +44,7 @@ function Footer() {
             <a
               href="https://www.facebook.com/amanoreformasydecoracion/?locale=es_ES"
               target="_blank"
+              rel="noopener noreferrer"
               onClick={() => logSocialClick("Facebook", "footer")}
             >
               <FontAwesomeIcon icon={faFacebookF} />
@@ -51,6 +52,7 @@ function Footer() {
             <a
               href="https://www.instagram.com/amano_reformas/"
               target="_blank"
+              rel="noopener noreferrer"
               onClick={() => logSocialClick("Instagram", "footer")}
             >
               <FontAwesomeIcon icon={faInstagram} />
@@ -58,6 +60,7 @@ function Footer() {
             <a
               href="https://www.tiktok.com/@amano.reformas"
               target="_blank"
+              rel="noopener noreferrer"
               onClick={() => logSocialClick("TikTok", "footer")}
             >
               <FontAwesomeIcon icon={faTiktok} />

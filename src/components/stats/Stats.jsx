@@ -1,19 +1,19 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import "./Stats.css";
 import CountUp from "react-countup";
-import ScrollTrigger from "react-scroll-trigger";
+import { useInView } from "react-intersection-observer";
 
 const Stats = () => {
   const [counterState, setCounterState] = useState(false);
+  const { ref } = useInView({
+    triggerOnce: true,
+    onChange: (inView) => setCounterState(inView)
+  });
 
   return (
     <section className="stats-container">
-      <ScrollTrigger
-        onEnter={() => setCounterState(true)}
-        onExit={() => setCounterState(false)}
-      >
-        <div className="stats-wrap">
-          {/* PROYECTOS FINALIZADOS */}
+      <div ref={ref} style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden' }} />
+      <div className="stats-wrap">
           <div>
             <img src="./recurso-5boton.svg" alt="" />
 
@@ -167,8 +167,7 @@ const Stats = () => {
               3D
             </p>
           </div>
-        </div>
-      </ScrollTrigger>
+      </div>
     </section>
   );
 };

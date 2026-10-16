@@ -38,3 +38,4 @@ src/animations.js
 .netlify
 .env
 docs/PERFORMANCE_OPTIMIZATION.md
+.claude/settings.json

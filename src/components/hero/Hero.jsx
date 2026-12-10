@@ -227,8 +227,9 @@ function Hero() {
 
   // Limpiar videos al desmontar el componente
   useEffect(() => {
+    const videos = videoRefs.current;
     return () => {
-      videoRefs.current.forEach((video) => {
+      videos.forEach((video) => {
         if (video) {
           video.pause();
         }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Nav from "../components/nav/Nav";
 import Footer from "../components/footer/Footer";
 import { FaMapPin, FaPhoneVolume } from "react-icons/fa6";
@@ -121,7 +121,7 @@ const Contacto = () => {
               name="contact"
               method="POST"
               data-netlify="true"
-              netlify-honeypot="bot-field"
+              data-netlify-honeypot="bot-field"
               onSubmit={handleSubmit}
             >
               <input type="hidden" name="form-name" value="contact" />

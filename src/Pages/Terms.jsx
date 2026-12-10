@@ -1,4 +1,3 @@
-import React from "react";
 import Nav from "../components/nav/Nav";
 import Footer from "../components/footer/Footer";
 
@@ -29,7 +28,7 @@ const Terms = () => {
         <br /><h2>2. OBJETO Y ÁMBITO DE APLICACIÓN</h2>
         <p>
           Las presentes condiciones regulan el acceso y uso del sitio web https://amanoryd.es (en adelante, 
-          "el Sitio Web"), así como la contratación de los servicios de reformas y decoración ofrecidos 
+          &ldquo;el Sitio Web&rdquo;), así como la contratación de los servicios de reformas y decoración ofrecidos 
           por Amano Reformas y Decoración.<br />
           El acceso y uso del Sitio Web implica la aceptación plena y sin reservas de las presentes 
           condiciones. Si no estás de acuerdo con ellas, te rogamos que abandones el Sitio Web.

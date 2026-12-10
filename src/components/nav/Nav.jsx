@@ -23,7 +23,7 @@ function Nav() {
 
     <header>
       <Link to="/" className="Amano, Reformas y Decoración">
-        <img src="/logov2.svg" alt="Amano, Reformas y Decoración" width={180} fetchpriority="high" />
+        <img src="/logov2.svg" alt="Amano, Reformas y Decoración" width={180} fetchPriority="high" />
       </Link>
       <div className={`menu-btn ${menuOpen ? "active" : ""}`} onClick={toggleMenu}>
         <div className={`navigation ${menuOpen ? "active" : ""}`}>

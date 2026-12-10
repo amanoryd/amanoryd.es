@@ -1,5 +1,4 @@
-import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -7,11 +6,9 @@ import {
   faInstagram,
   faTiktok,
 } from "@fortawesome/free-brands-svg-icons";
-import { BiColor } from "react-icons/bi";
 import { logContactClick, logSocialClick } from "../../utils/analytics";
 
 function Footer() {
-  const history = useNavigate();
 
   const handleLinkClick = () => {
     // Desplazar al top de la página

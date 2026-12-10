@@ -1,4 +1,3 @@
-import React from "react";
 import { useFetch } from "../../useFetch";
 import "./Testimonios.css";
 
@@ -110,7 +109,7 @@ const Testimonios = () => {
                   <g>{renderStarRating(filteredReviews[0].rating)}</g>
                 </svg>
 
-                <p>"{review.text?.slice(0, 200) || ''}..."</p>
+                <p>&ldquo;{review.text?.slice(0, 200) || ''}...&rdquo;</p>
               </div>
             ))}
         </div>

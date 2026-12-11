@@ -1,4 +1,3 @@
-import React from 'react';
 import './CondensedScroll.css';
 
 const TAGS = [

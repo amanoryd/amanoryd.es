@@ -1,4 +1,3 @@
-import React from "react";
 import CondensedScroll from "./CondensedScroll";
 import "./Proveedores.css"
 

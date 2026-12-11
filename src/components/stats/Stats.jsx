@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./Stats.css";
 import CountUp from "react-countup";
 import ScrollTrigger from "react-scroll-trigger";

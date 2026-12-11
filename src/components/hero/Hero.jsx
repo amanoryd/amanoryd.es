@@ -130,7 +130,6 @@ function useVideoLoader(videoRefs, activeSlide, orientation) {
 
       // Cargar video SOLO si es necesario y NO ha sido cargado
       if (shouldLoad && !isLoaded) {
-        console.log(`[Hero] Cargando video ${index} por primera vez`);
         video.load();
         loadedVideosRef.current.add(index);
       }
@@ -227,8 +226,9 @@ function Hero() {
 
   // Limpiar videos al desmontar el componente
   useEffect(() => {
+    const videos = videoRefs.current;
     return () => {
-      videoRefs.current.forEach((video) => {
+      videos.forEach((video) => {
         if (video) {
           video.pause();
         }

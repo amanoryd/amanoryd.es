@@ -13,6 +13,7 @@ const Terms = React.lazy(() => import("./src/Pages/Terms"));
 const GaleriaPage = React.lazy(() => import("./src/Pages/GaleriaPage"));
 
 // Componente de carga Suspense
+// eslint-disable-next-line react-refresh/only-export-components
 const PageLoader = () => (
   <div style={{
     display: 'flex',
@@ -35,6 +36,7 @@ const PageLoader = () => (
 
 // Layout raíz: trackea page_view en cada cambio de ruta
 // Nota: debe estar dentro del RouterProvider para usar useLocation
+// eslint-disable-next-line react-refresh/only-export-components
 const PageTracker = () => {
   usePageView();
   return <Outlet />;

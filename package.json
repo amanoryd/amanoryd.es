@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -30,14 +30,16 @@
     "react-turnstile": "^1.1.5"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.7.0",
     "esbuild": "^0.28.1",
-    "eslint": "^8.57.1",
+    "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^4.6.2",
-    "eslint-plugin-react-refresh": "^0.4.24",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
     "vite": "^6.4.3"
   },
   "packageManager": "pnpm@10.33.4",
@@ -47,16 +49,13 @@
     ],
     "overrides": {
       "source-map-js": "1.2.2",
-      "brace-expansion": "^1.1.18",
+      "brace-expansion@1": "^1.1.21",
       "nanoid": "^3.3.18",
       "postcss": "^8.5.23",
       "js-yaml": "^4.3.2",
       "@remix-run/router@<1.23.4": ">=1.23.4",
       "cross-spawn@<7.1.1": "^7.1.1",
-      "browserslist": "^4.28.7",
-      "brace-expansion@<1.1.21": ">=1.1.21",
-      "brace-expansion@<1.1.20": ">=1.1.20",
-      "brace-expansion@<1.1.19": ">=1.1.19"
+      "browserslist": "^4.28.7"
     }
   }
 }

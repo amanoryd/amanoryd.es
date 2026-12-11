@@ -113,7 +113,7 @@ exports.handler = async (event) => {
           body: JSON.stringify({ message: 'Verificación de seguridad fallida', success: false })
         };
       }
-    } catch (turnstileError) {
+    } catch {
       return {
         statusCode: 403,
         body: JSON.stringify({ message: 'Verificación de seguridad fallida', success: false })
@@ -259,7 +259,7 @@ exports.handler = async (event) => {
       })
     };
 
-  } catch (error) {
+  } catch {
     return {
       statusCode: 500,
       headers: {
